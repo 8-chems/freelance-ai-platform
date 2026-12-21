@@ -5,8 +5,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build-and-push-static:
+  build-static:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout freelance-ai-platform
@@ -27,18 +36,17 @@ jobs:
           pnpm --filter @freelance/web test
           pnpm graph:validate
 
-      - name: Build 100% static files
+      - name: Build 100% static files for GitHub Pages
         env:
-          NEXT_PUBLIC_BASE_PATH: /ai-studio
+          NEXT_PUBLIC_BASE_PATH: /freelance-ai-platform
         run: pnpm --filter @freelance/web build:static
 
-      - name: Upload static artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: freelance-ai-static
           path: apps/web/out
 
-      - name: Checkout myportfolio-src
+      - name: Checkout myportfolio-src (optional cross-repo sync)
         if: ${{ secrets.PORTFOLIO_PUSH_TOKEN != '' }}
         uses: actions/checkout@v4
         with:
@@ -46,19 +54,30 @@ jobs:
           token: ${{ secrets.PORTFOLIO_PUSH_TOKEN }}
           path: myportfolio-src
 
-      - name: Sync static files to myportfolio-src/public/ai-studio
+      - name: Sync static files to myportfolio-src/ai-studio
         if: ${{ secrets.PORTFOLIO_PUSH_TOKEN != '' }}
         run: |
-          rm -rf myportfolio-src/public/ai-studio
-          mkdir -p myportfolio-src/public/ai-studio
-          cp -r apps/web/out/. myportfolio-src/public/ai-studio/
+          rm -rf myportfolio-src/ai-studio
+          mkdir -p myportfolio-src/ai-studio
+          cp -r apps/web/out/. myportfolio-src/ai-studio/
           cd myportfolio-src
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/ai-studio
+          git add ai-studio
           if git diff --cached --quiet; then
             echo "No static file changes to push."
           else
             git commit -m "chore(ai-studio): update static build from freelance-ai-platform"
             git push
           fi
+
+  deploy-pages:
+    needs: build-static
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

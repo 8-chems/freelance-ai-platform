@@ -265,6 +265,10 @@ export function useStudio(freelancerSlug?: string) {
     const qCvUrl = params.get("cvUrl")?.trim();
     if (qCvUrl) {
       void handleImportJsonUrl(qCvUrl);
+    } else if (freelancerSlug === "chems") {
+      void handleImportJsonUrl(
+        "https://raw.githubusercontent.com/8-chems/myportfolio-src/main/cv.json",
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [freelancerSlug]);
