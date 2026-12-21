@@ -1,0 +1,19 @@
+{
+  "name": "churn-prediction",
+  "context": {
+    "business_goal": "reduce churn",
+    "has_data": true,
+    "uses_llm": false
+  },
+  "expectedEntry": "problem_framing",
+  "expectedPathContains": [
+    "go_no_go",
+    "privacy_review",
+    "data_audit",
+    "modeling",
+    "integration",
+    "deployment",
+    "handover",
+    "done"
+  ]
+}

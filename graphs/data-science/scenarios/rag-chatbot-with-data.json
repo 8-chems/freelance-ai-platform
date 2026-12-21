@@ -1,0 +1,22 @@
+{
+  "name": "rag-chatbot-with-data",
+  "context": {
+    "business_goal": "Automate customer support with a grounded RAG assistant over internal docs",
+    "has_data": true,
+    "contains_personal_data": true,
+    "uses_llm": true
+  },
+  "expectedEntry": "problem_framing",
+  "expectedPathContains": [
+    "problem_framing",
+    "go_no_go",
+    "privacy_review",
+    "data_audit",
+    "modeling",
+    "llm_evaluation",
+    "integration",
+    "deployment",
+    "handover",
+    "done"
+  ]
+}

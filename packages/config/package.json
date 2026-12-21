@@ -1,0 +1,11 @@
+{
+  "name": "@freelance/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run --passWithNoTests" },
+  "dependencies": { "@t3-oss/env-nextjs": "^0.11.0", "zod": "^3.23.8" },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.6.0", "vitest": "^2.1.0" }
+}

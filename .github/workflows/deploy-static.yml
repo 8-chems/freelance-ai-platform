@@ -1,0 +1,64 @@
+name: deploy-static
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-push-static:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout freelance-ai-platform
+        uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify tests & methodology graph
+        run: |
+          pnpm --filter @freelance/web test
+          pnpm graph:validate
+
+      - name: Build 100% static files
+        env:
+          NEXT_PUBLIC_BASE_PATH: /ai-studio
+        run: pnpm --filter @freelance/web build:static
+
+      - name: Upload static artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: freelance-ai-static
+          path: apps/web/out
+
+      - name: Checkout myportfolio-src
+        if: ${{ secrets.PORTFOLIO_PUSH_TOKEN != '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: 8-chems/myportfolio-src
+          token: ${{ secrets.PORTFOLIO_PUSH_TOKEN }}
+          path: myportfolio-src
+
+      - name: Sync static files to myportfolio-src/public/ai-studio
+        if: ${{ secrets.PORTFOLIO_PUSH_TOKEN != '' }}
+        run: |
+          rm -rf myportfolio-src/public/ai-studio
+          mkdir -p myportfolio-src/public/ai-studio
+          cp -r apps/web/out/. myportfolio-src/public/ai-studio/
+          cd myportfolio-src
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/ai-studio
+          if git diff --cached --quiet; then
+            echo "No static file changes to push."
+          else
+            git commit -m "chore(ai-studio): update static build from freelance-ai-platform"
+            git push
+          fi

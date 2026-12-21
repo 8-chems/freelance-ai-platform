@@ -1,0 +1,20 @@
+{
+  "name": "greenfield-llm-assistant",
+  "context": {
+    "business_goal": "Build an AI RFP analyzer when historical labeled data must first be collected",
+    "has_data": false,
+    "uses_llm": true
+  },
+  "expectedEntry": "problem_framing",
+  "expectedPathContains": [
+    "problem_framing",
+    "go_no_go",
+    "data_collection",
+    "modeling",
+    "llm_evaluation",
+    "integration",
+    "deployment",
+    "handover",
+    "done"
+  ]
+}

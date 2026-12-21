@@ -1,0 +1,19 @@
+{
+  "name": "greenfield-demand-forecasting",
+  "context": {
+    "business_goal": "Forecast weekly SKU demand across 12 warehouses starting from raw ERP exports",
+    "has_data": false,
+    "uses_llm": false
+  },
+  "expectedEntry": "problem_framing",
+  "expectedPathContains": [
+    "problem_framing",
+    "go_no_go",
+    "data_collection",
+    "modeling",
+    "integration",
+    "deployment",
+    "handover",
+    "done"
+  ]
+}

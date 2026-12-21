@@ -1,0 +1,16 @@
+{
+  "name": "@freelance/mcp-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run --passWithNoTests" },
+  "dependencies": {
+    "@freelance/ontology": "workspace:*",
+    "@freelance/services": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.6.0", "vitest": "^2.1.0" }
+}

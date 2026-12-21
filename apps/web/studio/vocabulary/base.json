@@ -1,0 +1,2115 @@
+{
+ "version": 1,
+ "terms": [
+  {
+   "id": "language.python",
+   "label": "Python",
+   "type": "language",
+   "domain": "dom-ml",
+   "aliases": [
+    "python3",
+    "py",
+    "python 3"
+   ]
+  },
+  {
+   "id": "language.r",
+   "label": "R",
+   "type": "language",
+   "domain": "dom-ml",
+   "aliases": [
+    "r language",
+    "langage r"
+   ]
+  },
+  {
+   "id": "language.sql",
+   "label": "SQL",
+   "type": "language",
+   "domain": "dom-de",
+   "aliases": [
+    "structured query language",
+    "requetes sql"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "language.scala",
+   "label": "Scala",
+   "type": "language",
+   "domain": "dom-de"
+  },
+  {
+   "id": "language.java",
+   "label": "Java",
+   "type": "language",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "language.javascript",
+   "label": "JavaScript",
+   "type": "language",
+   "domain": "dom-ops",
+   "aliases": [
+    "js",
+    "ecmascript"
+   ]
+  },
+  {
+   "id": "language.typescript",
+   "label": "TypeScript",
+   "type": "language",
+   "domain": "dom-ops",
+   "aliases": [
+    "ts"
+   ],
+   "broader": "language.javascript"
+  },
+  {
+   "id": "language.rust",
+   "label": "Rust",
+   "type": "language",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "language.go",
+   "label": "Go",
+   "type": "language",
+   "domain": "dom-ops",
+   "aliases": [
+    "golang"
+   ]
+  },
+  {
+   "id": "language.bash",
+   "label": "Bash",
+   "type": "language",
+   "domain": "dom-ops",
+   "aliases": [
+    "shell",
+    "shell scripting"
+   ]
+  },
+  {
+   "id": "library.scikit-learn",
+   "label": "scikit-learn",
+   "type": "library",
+   "domain": "dom-ml",
+   "aliases": [
+    "sklearn",
+    "scikit learn",
+    "scikit"
+   ],
+   "broader": "concept.machine-learning"
+  },
+  {
+   "id": "library.pandas",
+   "label": "pandas",
+   "type": "library",
+   "domain": "dom-ml",
+   "broader": "method.data-profiling"
+  },
+  {
+   "id": "library.numpy",
+   "label": "NumPy",
+   "type": "library",
+   "domain": "dom-ml"
+  },
+  {
+   "id": "library.polars",
+   "label": "Polars",
+   "type": "library",
+   "domain": "dom-de",
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "library.statsmodels",
+   "label": "statsmodels",
+   "type": "library",
+   "domain": "dom-ml"
+  },
+  {
+   "id": "library.pytorch",
+   "label": "PyTorch",
+   "type": "library",
+   "domain": "dom-ml",
+   "aliases": [
+    "torch"
+   ],
+   "broader": "concept.deep-learning"
+  },
+  {
+   "id": "library.tensorflow",
+   "label": "TensorFlow",
+   "type": "library",
+   "domain": "dom-ml",
+   "aliases": [
+    "tf"
+   ],
+   "broader": "concept.deep-learning"
+  },
+  {
+   "id": "library.keras",
+   "label": "Keras",
+   "type": "library",
+   "domain": "dom-ml",
+   "broader": "concept.deep-learning"
+  },
+  {
+   "id": "library.shap",
+   "label": "SHAP",
+   "type": "library",
+   "domain": "dom-ml",
+   "aliases": [
+    "shapley",
+    "shap values"
+   ],
+   "broader": "concept.explainability"
+  },
+  {
+   "id": "library.optuna",
+   "label": "Optuna",
+   "type": "library",
+   "domain": "dom-ml"
+  },
+  {
+   "id": "library.statsforecast",
+   "label": "statsforecast",
+   "type": "library",
+   "domain": "dom-ml",
+   "broader": "concept.time-series-forecasting"
+  },
+  {
+   "id": "library.streamlit",
+   "label": "Streamlit",
+   "type": "library",
+   "domain": "dom-ml"
+  },
+  {
+   "id": "library.onnx",
+   "label": "ONNX Runtime",
+   "type": "library",
+   "domain": "dom-ops",
+   "aliases": [
+    "onnx",
+    "onnxruntime"
+   ]
+  },
+  {
+   "id": "library.pydantic",
+   "label": "Pydantic",
+   "type": "library",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "library.fastapi",
+   "label": "FastAPI",
+   "type": "library",
+   "domain": "dom-ops",
+   "aliases": [
+    "fast api"
+   ],
+   "broader": "concept.api-integration"
+  },
+  {
+   "id": "library.flask",
+   "label": "Flask",
+   "type": "library",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "library.django",
+   "label": "Django",
+   "type": "library",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "library.react",
+   "label": "React",
+   "type": "library",
+   "domain": "dom-ops",
+   "aliases": [
+    "reactjs",
+    "react.js"
+   ]
+  },
+  {
+   "id": "library.nextjs",
+   "label": "Next.js",
+   "type": "library",
+   "domain": "dom-ops",
+   "aliases": [
+    "nextjs",
+    "next js"
+   ]
+  },
+  {
+   "id": "library.langgraph",
+   "label": "LangGraph",
+   "type": "library",
+   "domain": "dom-llm",
+   "aliases": [
+    "lang graph"
+   ]
+  },
+  {
+   "id": "library.langchain",
+   "label": "LangChain",
+   "type": "library",
+   "domain": "dom-llm",
+   "aliases": [
+    "lang chain"
+   ]
+  },
+  {
+   "id": "library.llamaindex",
+   "label": "LlamaIndex",
+   "type": "library",
+   "domain": "dom-llm",
+   "aliases": [
+    "llama index"
+   ]
+  },
+  {
+   "id": "library.ai-sdk",
+   "label": "Vercel AI SDK",
+   "type": "library",
+   "domain": "dom-llm",
+   "aliases": [
+    "ai sdk",
+    "vercel ai"
+   ]
+  },
+  {
+   "id": "library.faiss",
+   "label": "FAISS",
+   "type": "library",
+   "domain": "dom-llm"
+  },
+  {
+   "id": "library.unstructured",
+   "label": "Unstructured",
+   "type": "library",
+   "domain": "dom-llm"
+  },
+  {
+   "id": "library.pdfplumber",
+   "label": "pdfplumber",
+   "type": "library",
+   "domain": "dom-llm"
+  },
+  {
+   "id": "library.presidio",
+   "label": "Presidio",
+   "type": "library",
+   "domain": "dom-gov",
+   "aliases": [
+    "microsoft presidio"
+   ],
+   "broader": "method.pii-masking"
+  },
+  {
+   "id": "model.xgboost",
+   "label": "XGBoost",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "xg boost",
+    "extreme gradient boosting"
+   ],
+   "broader": "method.gradient-boosting"
+  },
+  {
+   "id": "model.lightgbm",
+   "label": "LightGBM",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "light gbm",
+    "lgbm"
+   ],
+   "broader": "method.gradient-boosting"
+  },
+  {
+   "id": "model.catboost",
+   "label": "CatBoost",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "cat boost"
+   ],
+   "broader": "method.gradient-boosting"
+  },
+  {
+   "id": "model.random-forest",
+   "label": "Random forest",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "random forests",
+    "foret aleatoire",
+    "forets aleatoires"
+   ],
+   "broader": "concept.predictive-modeling"
+  },
+  {
+   "id": "model.logistic-regression",
+   "label": "Logistic regression",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "logreg",
+    "regression logistique"
+   ],
+   "broader": "concept.predictive-modeling"
+  },
+  {
+   "id": "model.linear-regression",
+   "label": "Linear regression",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "regression lineaire"
+   ],
+   "broader": "concept.predictive-modeling"
+  },
+  {
+   "id": "model.prophet",
+   "label": "Prophet",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "facebook prophet",
+    "meta prophet"
+   ],
+   "broader": "concept.time-series-forecasting"
+  },
+  {
+   "id": "model.arima",
+   "label": "ARIMA",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "sarima",
+    "arima sarima"
+   ],
+   "broader": "concept.time-series-forecasting"
+  },
+  {
+   "id": "model.ets",
+   "label": "Exponential smoothing (ETS)",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "ets",
+    "holt winters",
+    "lissage exponentiel"
+   ],
+   "broader": "concept.time-series-forecasting"
+  },
+  {
+   "id": "model.tft",
+   "label": "Temporal Fusion Transformer",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "tft",
+    "temporal fusion"
+   ],
+   "broader": "concept.time-series-forecasting"
+  },
+  {
+   "id": "model.cnn",
+   "label": "Convolutional neural network",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "cnn",
+    "convnet",
+    "reseau convolutif"
+   ],
+   "broader": "concept.deep-learning"
+  },
+  {
+   "id": "model.resnet",
+   "label": "ResNet",
+   "type": "model",
+   "domain": "dom-ml",
+   "broader": "model.cnn"
+  },
+  {
+   "id": "model.vit",
+   "label": "Vision Transformer",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "vit"
+   ]
+  },
+  {
+   "id": "model.yolo",
+   "label": "YOLO",
+   "type": "model",
+   "domain": "dom-ml",
+   "aliases": [
+    "yolov8",
+    "you only look once"
+   ]
+  },
+  {
+   "id": "model.gpt",
+   "label": "GPT (OpenAI)",
+   "type": "model",
+   "domain": "dom-llm",
+   "aliases": [
+    "gpt",
+    "openai",
+    "gpt-4",
+    "gpt4",
+    "chatgpt",
+    "openai gpt"
+   ],
+   "broader": "concept.llm"
+  },
+  {
+   "id": "model.claude",
+   "label": "Claude (Anthropic)",
+   "type": "model",
+   "domain": "dom-llm",
+   "aliases": [
+    "claude",
+    "anthropic"
+   ],
+   "broader": "concept.llm"
+  },
+  {
+   "id": "model.gemini",
+   "label": "Gemini (Google)",
+   "type": "model",
+   "domain": "dom-llm",
+   "aliases": [
+    "gemini",
+    "google gemini"
+   ],
+   "broader": "concept.llm"
+  },
+  {
+   "id": "model.mistral",
+   "label": "Mistral",
+   "type": "model",
+   "domain": "dom-llm",
+   "aliases": [
+    "mistral ai"
+   ],
+   "broader": "concept.llm"
+  },
+  {
+   "id": "model.llama",
+   "label": "Llama",
+   "type": "model",
+   "domain": "dom-llm",
+   "aliases": [
+    "meta llama",
+    "llama 3"
+   ],
+   "broader": "concept.llm"
+  },
+  {
+   "id": "model.bge-m3",
+   "label": "BGE-M3 embeddings",
+   "type": "model",
+   "domain": "dom-llm",
+   "aliases": [
+    "bge m3",
+    "bge"
+   ],
+   "broader": "concept.embeddings"
+  },
+  {
+   "id": "concept.machine-learning",
+   "label": "Machine learning",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "ml",
+    "apprentissage automatique",
+    "ml engineering",
+    "machine learning engineering"
+   ]
+  },
+  {
+   "id": "concept.deep-learning",
+   "label": "Deep learning",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "reseaux de neurones",
+    "neural networks",
+    "apprentissage profond"
+   ],
+   "broader": "concept.machine-learning"
+  },
+  {
+   "id": "concept.data-science",
+   "label": "Data science",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "science des donnees"
+   ]
+  },
+  {
+   "id": "concept.data-analysis",
+   "label": "Data analysis",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "analyse de donnees",
+    "analytics",
+    "data analytics"
+   ]
+  },
+  {
+   "id": "concept.statistics",
+   "label": "Statistics",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "statistiques",
+    "statistical analysis",
+    "hypothesis testing",
+    "tests statistiques"
+   ]
+  },
+  {
+   "id": "concept.time-series",
+   "label": "Time series",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "series temporelles",
+    "time series analysis",
+    "series chronologiques"
+   ]
+  },
+  {
+   "id": "concept.nlp",
+   "label": "Natural language processing",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "nlp",
+    "traitement du langage naturel",
+    "tal"
+   ]
+  },
+  {
+   "id": "concept.computer-vision",
+   "label": "Computer vision",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "vision par ordinateur",
+    "cv vision"
+   ]
+  },
+  {
+   "id": "concept.llm",
+   "label": "Large language models",
+   "type": "concept",
+   "domain": "dom-llm",
+   "aliases": [
+    "llm",
+    "llms",
+    "genai",
+    "generative ai",
+    "ia generative",
+    "grands modeles de langage",
+    "large language model"
+   ]
+  },
+  {
+   "id": "concept.embeddings",
+   "label": "Text embeddings",
+   "type": "concept",
+   "domain": "dom-llm",
+   "aliases": [
+    "embedding",
+    "embeddings",
+    "vector embeddings",
+    "plongements"
+   ]
+  },
+  {
+   "id": "concept.data-warehouse",
+   "label": "Data warehouse",
+   "type": "concept",
+   "domain": "dom-de",
+   "aliases": [
+    "entrepot de donnees",
+    "dwh",
+    "data warehousing"
+   ]
+  },
+  {
+   "id": "concept.rest-api",
+   "label": "REST APIs",
+   "type": "concept",
+   "domain": "dom-ops",
+   "aliases": [
+    "api",
+    "apis",
+    "rest",
+    "rest api",
+    "api rest",
+    "web services"
+   ],
+   "broader": "concept.api-integration"
+  },
+  {
+   "id": "concept.object-storage",
+   "label": "S3-compatible object storage",
+   "type": "concept",
+   "domain": "dom-ops",
+   "aliases": [
+    "object storage",
+    "s3 compatible",
+    "stockage objet"
+   ]
+  },
+  {
+   "id": "concept.explainability",
+   "label": "Explainability",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "xai",
+    "interpretability",
+    "explicabilite",
+    "interpretabilite"
+   ],
+   "broader": "method.model-validation"
+  },
+  {
+   "id": "concept.on-premises",
+   "label": "On-premises hosting",
+   "type": "concept",
+   "domain": "dom-ops",
+   "aliases": [
+    "on prem",
+    "on premise",
+    "sur site",
+    "self hosted",
+    "auto hebergement"
+   ],
+   "provider": "onprem"
+  },
+  {
+   "id": "concept.csv",
+   "label": "CSV files",
+   "type": "concept",
+   "domain": "dom-de",
+   "aliases": [
+    "csv",
+    "fichiers csv"
+   ],
+   "source": true
+  },
+  {
+   "id": "concept.data-visualization",
+   "label": "Data visualization",
+   "type": "concept",
+   "domain": "dom-de",
+   "aliases": [
+    "dataviz",
+    "visualisation des donnees",
+    "data viz"
+   ]
+  },
+  {
+   "id": "method.gradient-boosting",
+   "label": "Gradient boosting",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "gbm",
+    "gradient boosted trees",
+    "arbres de gradient boosting",
+    "boosting"
+   ],
+   "broader": "concept.predictive-modeling"
+  },
+  {
+   "id": "method.feature-engineering",
+   "label": "Feature engineering",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "ingenierie des variables",
+    "feature creation"
+   ]
+  },
+  {
+   "id": "method.cross-validation",
+   "label": "Cross-validation",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "validation croisee",
+    "cv folds"
+   ],
+   "broader": "method.model-validation"
+  },
+  {
+   "id": "method.hyperparameter-tuning",
+   "label": "Hyperparameter tuning",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "reglage des hyperparametres",
+    "hyperparameter optimization"
+   ]
+  },
+  {
+   "id": "method.backtesting",
+   "label": "Backtesting",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "back testing",
+    "rolling origin backtest",
+    "backtest"
+   ],
+   "broader": "method.model-validation"
+  },
+  {
+   "id": "method.ab-testing",
+   "label": "A/B testing",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "ab testing",
+    "ab test",
+    "test a/b",
+    "experimentation"
+   ]
+  },
+  {
+   "id": "method.model-calibration",
+   "label": "Model calibration",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "calibration",
+    "probability calibration"
+   ],
+   "broader": "method.model-validation"
+  },
+  {
+   "id": "method.data-labeling",
+   "label": "Data labeling",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "annotation",
+    "labeling",
+    "data annotation",
+    "annotation de donnees"
+   ]
+  },
+  {
+   "id": "method.rag",
+   "label": "Retrieval-augmented generation (RAG)",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "rag",
+    "retrieval augmented generation",
+    "rag assistant",
+    "assistant rag",
+    "knowledge assistant"
+   ],
+   "broader": "concept.llm",
+   "useCase": "genai_rag"
+  },
+  {
+   "id": "method.vector-search",
+   "label": "Vector search",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "similarity search",
+    "semantic search",
+    "recherche vectorielle",
+    "recherche semantique"
+   ]
+  },
+  {
+   "id": "method.hybrid-search",
+   "label": "Hybrid search",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "bm25",
+    "hybrid retrieval",
+    "recherche hybride"
+   ],
+   "broader": "method.vector-search"
+  },
+  {
+   "id": "method.reranking",
+   "label": "Reranking",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "reranker",
+    "cross encoder",
+    "re ranking"
+   ]
+  },
+  {
+   "id": "method.prompt-engineering",
+   "label": "Prompt engineering",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "prompting",
+    "prompt design",
+    "ingenierie de prompts"
+   ]
+  },
+  {
+   "id": "method.fine-tuning",
+   "label": "Fine-tuning",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "finetuning",
+    "lora",
+    "fine tuning llm"
+   ]
+  },
+  {
+   "id": "method.llm-evaluation",
+   "label": "LLM evaluation",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "evals",
+    "ragas",
+    "golden set",
+    "evaluation des llm"
+   ]
+  },
+  {
+   "id": "method.guardrails",
+   "label": "LLM guardrails",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "prompt injection protection",
+    "garde fous",
+    "guardrails"
+   ]
+  },
+  {
+   "id": "method.agents",
+   "label": "LLM agents",
+   "type": "method",
+   "domain": "dom-llm",
+   "aliases": [
+    "agentic",
+    "agents",
+    "ai agents",
+    "agents llm"
+   ]
+  },
+  {
+   "id": "method.etl",
+   "label": "ETL / ELT pipelines",
+   "type": "method",
+   "domain": "dom-de",
+   "aliases": [
+    "etl",
+    "elt",
+    "data pipelines",
+    "pipelines de donnees",
+    "data pipeline",
+    "pipelines"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "method.data-modeling",
+   "label": "Data modeling",
+   "type": "method",
+   "domain": "dom-de",
+   "aliases": [
+    "modelisation de donnees",
+    "dimensional modeling"
+   ]
+  },
+  {
+   "id": "method.data-quality",
+   "label": "Data quality",
+   "type": "method",
+   "domain": "dom-de",
+   "aliases": [
+    "qualite des donnees",
+    "data quality checks"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "method.data-cleaning",
+   "label": "Data cleaning",
+   "type": "method",
+   "domain": "dom-de",
+   "aliases": [
+    "nettoyage des donnees",
+    "data wrangling",
+    "data preparation"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "method.mlops",
+   "label": "MLOps",
+   "type": "method",
+   "domain": "dom-ops",
+   "aliases": [
+    "ml ops",
+    "machine learning operations"
+   ]
+  },
+  {
+   "id": "method.ci-cd",
+   "label": "CI/CD",
+   "type": "method",
+   "domain": "dom-ops",
+   "aliases": [
+    "ci cd",
+    "cicd",
+    "continuous integration",
+    "integration continue",
+    "continuous delivery"
+   ]
+  },
+  {
+   "id": "method.iac",
+   "label": "Infrastructure as code",
+   "type": "method",
+   "domain": "dom-ops",
+   "aliases": [
+    "iac",
+    "infra as code",
+    "infrastructure as code"
+   ]
+  },
+  {
+   "id": "method.monitoring",
+   "label": "Monitoring & observability",
+   "type": "method",
+   "domain": "dom-ops",
+   "aliases": [
+    "observability",
+    "supervision",
+    "alerting",
+    "monitoring and alerting"
+   ]
+  },
+  {
+   "id": "method.pii-masking",
+   "label": "PII masking / pseudonymization",
+   "type": "method",
+   "domain": "dom-gov",
+   "aliases": [
+    "pii masking",
+    "pseudonymization",
+    "pseudonymisation",
+    "anonymization",
+    "anonymisation",
+    "masquage des donnees"
+   ],
+   "broader": "concept.data-protection"
+  },
+  {
+   "id": "method.dpia",
+   "label": "Data-protection impact assessment",
+   "type": "method",
+   "domain": "dom-gov",
+   "aliases": [
+    "dpia",
+    "aipd",
+    "privacy impact assessment"
+   ],
+   "broader": "regulation.gdpr"
+  },
+  {
+   "id": "method.dpa",
+   "label": "Data-processing agreement",
+   "type": "method",
+   "domain": "dom-gov",
+   "aliases": [
+    "dpa",
+    "accord de traitement",
+    "data processing agreement"
+   ],
+   "broader": "regulation.gdpr"
+  },
+  {
+   "id": "method.row-level-security",
+   "label": "Row-level security",
+   "type": "method",
+   "domain": "dom-gov",
+   "aliases": [
+    "rls",
+    "row level security",
+    "securite au niveau des lignes"
+   ]
+  },
+  {
+   "id": "method.data-governance",
+   "label": "Data governance",
+   "type": "method",
+   "domain": "dom-gov",
+   "aliases": [
+    "gouvernance des donnees",
+    "data stewardship"
+   ]
+  },
+  {
+   "id": "method.application-security",
+   "label": "Application security",
+   "type": "method",
+   "domain": "dom-gov",
+   "aliases": [
+    "securite applicative",
+    "appsec",
+    "owasp"
+   ]
+  },
+  {
+   "id": "method.project-management",
+   "label": "Project management",
+   "type": "method",
+   "domain": "dom-other",
+   "aliases": [
+    "gestion de projet",
+    "pmo",
+    "project delivery"
+   ]
+  },
+  {
+   "id": "method.agile",
+   "label": "Agile delivery",
+   "type": "method",
+   "domain": "dom-other",
+   "aliases": [
+    "agile",
+    "scrum",
+    "kanban",
+    "methodes agiles"
+   ],
+   "broader": "method.project-management"
+  },
+  {
+   "id": "regulation.gdpr",
+   "label": "GDPR",
+   "type": "regulation",
+   "domain": "dom-gov",
+   "aliases": [
+    "rgpd",
+    "general data protection regulation"
+   ],
+   "broader": "concept.data-protection"
+  },
+  {
+   "id": "regulation.eu-ai-act",
+   "label": "EU AI Act",
+   "type": "regulation",
+   "domain": "dom-gov",
+   "aliases": [
+    "ai act",
+    "reglement ia",
+    "eu ai regulation"
+   ]
+  },
+  {
+   "id": "regulation.iso-27001",
+   "label": "ISO 27001",
+   "type": "regulation",
+   "domain": "dom-gov",
+   "aliases": [
+    "iso27001",
+    "iso 27001"
+   ]
+  },
+  {
+   "id": "regulation.soc2",
+   "label": "SOC 2",
+   "type": "regulation",
+   "domain": "dom-gov",
+   "aliases": [
+    "soc 2",
+    "soc2"
+   ]
+  },
+  {
+   "id": "regulation.hipaa",
+   "label": "HIPAA",
+   "type": "regulation",
+   "domain": "dom-gov"
+  },
+  {
+   "id": "database.postgresql",
+   "label": "PostgreSQL",
+   "type": "database",
+   "domain": "dom-de",
+   "aliases": [
+    "postgres",
+    "postgre",
+    "pg",
+    "psql"
+   ],
+   "source": true
+  },
+  {
+   "id": "database.pgvector",
+   "label": "pgvector",
+   "type": "database",
+   "domain": "dom-llm",
+   "aliases": [
+    "pg vector",
+    "postgres pgvector",
+    "postgresql pgvector"
+   ],
+   "broader": "database.postgresql"
+  },
+  {
+   "id": "database.mysql",
+   "label": "MySQL",
+   "type": "database",
+   "domain": "dom-de",
+   "source": true
+  },
+  {
+   "id": "database.mongodb",
+   "label": "MongoDB",
+   "type": "database",
+   "domain": "dom-de",
+   "aliases": [
+    "mongo"
+   ],
+   "source": true
+  },
+  {
+   "id": "database.redis",
+   "label": "Redis",
+   "type": "database",
+   "domain": "dom-de"
+  },
+  {
+   "id": "database.qdrant",
+   "label": "Qdrant",
+   "type": "database",
+   "domain": "dom-llm"
+  },
+  {
+   "id": "database.pinecone",
+   "label": "Pinecone",
+   "type": "database",
+   "domain": "dom-llm"
+  },
+  {
+   "id": "tool.spark",
+   "label": "Apache Spark",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "spark",
+    "pyspark"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "tool.dbt",
+   "label": "dbt",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "data build tool"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "tool.airflow",
+   "label": "Airflow",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "apache airflow"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "tool.prefect",
+   "label": "Prefect",
+   "type": "tool",
+   "domain": "dom-de"
+  },
+  {
+   "id": "tool.kafka",
+   "label": "Kafka",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "apache kafka"
+   ],
+   "broader": "concept.data-engineering"
+  },
+  {
+   "id": "tool.celery",
+   "label": "Celery",
+   "type": "tool",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "tool.pg-boss",
+   "label": "pg-boss",
+   "type": "tool",
+   "domain": "dom-ops",
+   "aliases": [
+    "pgboss"
+   ]
+  },
+  {
+   "id": "tool.mlflow",
+   "label": "MLflow",
+   "type": "tool",
+   "domain": "dom-ops",
+   "aliases": [
+    "ml flow"
+   ],
+   "broader": "method.mlops"
+  },
+  {
+   "id": "tool.label-studio",
+   "label": "Label Studio",
+   "type": "tool",
+   "domain": "dom-ml"
+  },
+  {
+   "id": "tool.langfuse",
+   "label": "Langfuse",
+   "type": "tool",
+   "domain": "dom-llm"
+  },
+  {
+   "id": "tool.tesseract",
+   "label": "Tesseract OCR",
+   "type": "tool",
+   "domain": "dom-llm",
+   "aliases": [
+    "tesseract",
+    "ocr"
+   ],
+   "useCase": "doc_intelligence"
+  },
+  {
+   "id": "tool.metabase",
+   "label": "Metabase",
+   "type": "tool",
+   "domain": "dom-de"
+  },
+  {
+   "id": "tool.power-bi",
+   "label": "Power BI",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "powerbi"
+   ]
+  },
+  {
+   "id": "tool.looker",
+   "label": "Looker Studio",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "looker",
+    "google looker"
+   ]
+  },
+  {
+   "id": "tool.tableau",
+   "label": "Tableau",
+   "type": "tool",
+   "domain": "dom-de"
+  },
+  {
+   "id": "tool.excel",
+   "label": "Excel",
+   "type": "tool",
+   "domain": "dom-de",
+   "aliases": [
+    "microsoft excel"
+   ],
+   "source": true
+  },
+  {
+   "id": "tool.jira",
+   "label": "Jira",
+   "type": "tool",
+   "domain": "dom-other",
+   "aliases": [
+    "atlassian jira"
+   ]
+  },
+  {
+   "id": "tool.prometheus",
+   "label": "Prometheus",
+   "type": "tool",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "tool.grafana",
+   "label": "Grafana",
+   "type": "tool",
+   "domain": "dom-ops"
+  },
+  {
+   "id": "tool.nodejs",
+   "label": "Node.js",
+   "type": "tool",
+   "domain": "dom-ops",
+   "aliases": [
+    "nodejs",
+    "node js",
+    "node"
+   ]
+  },
+  {
+   "id": "devops.docker",
+   "label": "Docker",
+   "type": "devops",
+   "domain": "dom-ops",
+   "aliases": [
+    "containers",
+    "conteneurs",
+    "containerisation"
+   ],
+   "broader": "method.mlops"
+  },
+  {
+   "id": "devops.kubernetes",
+   "label": "Kubernetes",
+   "type": "devops",
+   "domain": "dom-ops",
+   "aliases": [
+    "k8s"
+   ],
+   "broader": "method.mlops"
+  },
+  {
+   "id": "devops.terraform",
+   "label": "Terraform",
+   "type": "devops",
+   "domain": "dom-ops",
+   "broader": "method.iac"
+  },
+  {
+   "id": "devops.github-actions",
+   "label": "GitHub Actions",
+   "type": "devops",
+   "domain": "dom-ops",
+   "aliases": [
+    "github action",
+    "gha"
+   ],
+   "broader": "method.ci-cd"
+  },
+  {
+   "id": "devops.git",
+   "label": "Git",
+   "type": "devops",
+   "domain": "dom-ops",
+   "aliases": [
+    "github",
+    "gitlab",
+    "version control"
+   ]
+  },
+  {
+   "id": "platform.snowflake",
+   "label": "Snowflake",
+   "type": "platform",
+   "domain": "dom-de",
+   "source": true
+  },
+  {
+   "id": "platform.bigquery",
+   "label": "BigQuery",
+   "type": "platform",
+   "domain": "dom-de",
+   "aliases": [
+    "google bigquery",
+    "gcp bigquery"
+   ],
+   "provider": "gcp",
+   "source": true
+  },
+  {
+   "id": "platform.redshift",
+   "label": "Amazon Redshift",
+   "type": "platform",
+   "domain": "dom-de",
+   "aliases": [
+    "redshift"
+   ],
+   "provider": "aws",
+   "source": true
+  },
+  {
+   "id": "platform.databricks",
+   "label": "Databricks",
+   "type": "platform",
+   "domain": "dom-de"
+  },
+  {
+   "id": "cloud.aws",
+   "label": "AWS",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "aliases": [
+    "amazon web services",
+    "amazon aws",
+    "amazon cloud"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "cloud.gcp",
+   "label": "Google Cloud",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "aliases": [
+    "gcp",
+    "google cloud platform",
+    "google cloud"
+   ],
+   "provider": "gcp"
+  },
+  {
+   "id": "cloud.azure",
+   "label": "Microsoft Azure",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "aliases": [
+    "azure",
+    "microsoft cloud"
+   ],
+   "provider": "azure"
+  },
+  {
+   "id": "cloud.scaleway",
+   "label": "Scaleway",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "provider": "eu"
+  },
+  {
+   "id": "cloud.ovhcloud",
+   "label": "OVHcloud",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "aliases": [
+    "ovh",
+    "ovh cloud"
+   ],
+   "provider": "eu"
+  },
+  {
+   "id": "cloud.outscale",
+   "label": "Outscale",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "aliases": [
+    "3ds outscale"
+   ],
+   "provider": "eu"
+  },
+  {
+   "id": "cloud.sovereign",
+   "label": "EU-sovereign cloud",
+   "type": "cloud",
+   "domain": "dom-ops",
+   "aliases": [
+    "cloud souverain",
+    "sovereign cloud",
+    "clever cloud"
+   ],
+   "provider": "eu"
+  },
+  {
+   "id": "platform.aws-s3",
+   "label": "Amazon S3",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "s3",
+    "aws s3"
+   ],
+   "provider": "aws",
+   "source": true
+  },
+  {
+   "id": "platform.aws-ecs-fargate",
+   "label": "AWS ECS Fargate",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "ecs",
+    "fargate",
+    "aws ecs",
+    "ecs fargate"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "platform.aws-rds",
+   "label": "Amazon RDS",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "rds",
+    "aws rds"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "platform.aws-lambda",
+   "label": "AWS Lambda",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "lambda"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "platform.aws-cloudwatch",
+   "label": "Amazon CloudWatch",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "cloudwatch"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "platform.aws-sagemaker",
+   "label": "Amazon SageMaker",
+   "type": "platform",
+   "domain": "dom-ml",
+   "aliases": [
+    "sagemaker"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "platform.aws-bedrock",
+   "label": "Amazon Bedrock",
+   "type": "platform",
+   "domain": "dom-llm",
+   "aliases": [
+    "bedrock"
+   ],
+   "provider": "aws"
+  },
+  {
+   "id": "platform.aws-textract",
+   "label": "Amazon Textract",
+   "type": "platform",
+   "domain": "dom-llm",
+   "aliases": [
+    "textract"
+   ],
+   "provider": "aws",
+   "useCase": "doc_intelligence"
+  },
+  {
+   "id": "platform.gcp-storage",
+   "label": "Google Cloud Storage",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "gcs",
+    "cloud storage"
+   ],
+   "provider": "gcp",
+   "source": true
+  },
+  {
+   "id": "platform.gcp-cloud-run",
+   "label": "Cloud Run",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "gcp cloud run",
+    "google cloud run"
+   ],
+   "provider": "gcp"
+  },
+  {
+   "id": "platform.gcp-vertex-ai",
+   "label": "Vertex AI",
+   "type": "platform",
+   "domain": "dom-llm",
+   "aliases": [
+    "vertex",
+    "vertex ai gemini"
+   ],
+   "provider": "gcp"
+  },
+  {
+   "id": "platform.gcp-document-ai",
+   "label": "Document AI",
+   "type": "platform",
+   "domain": "dom-llm",
+   "aliases": [
+    "google document ai"
+   ],
+   "provider": "gcp",
+   "useCase": "doc_intelligence"
+  },
+  {
+   "id": "platform.azure-blob",
+   "label": "Azure Blob Storage",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "blob storage",
+    "azure blob"
+   ],
+   "provider": "azure",
+   "source": true
+  },
+  {
+   "id": "platform.azure-container-apps",
+   "label": "Azure Container Apps",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "container apps"
+   ],
+   "provider": "azure"
+  },
+  {
+   "id": "platform.azure-postgres",
+   "label": "Azure Database for PostgreSQL",
+   "type": "platform",
+   "domain": "dom-de",
+   "aliases": [
+    "azure postgresql",
+    "azure database for postgres"
+   ],
+   "provider": "azure",
+   "source": true
+  },
+  {
+   "id": "platform.azure-monitor",
+   "label": "Azure Monitor",
+   "type": "platform",
+   "domain": "dom-ops",
+   "provider": "azure"
+  },
+  {
+   "id": "platform.azure-openai",
+   "label": "Azure OpenAI",
+   "type": "platform",
+   "domain": "dom-llm",
+   "aliases": [
+    "azure open ai"
+   ],
+   "provider": "azure"
+  },
+  {
+   "id": "platform.gcp-logging",
+   "label": "Cloud Logging",
+   "type": "platform",
+   "domain": "dom-ops",
+   "aliases": [
+    "google cloud logging"
+   ],
+   "provider": "gcp"
+  },
+  {
+   "id": "system.sharepoint",
+   "label": "SharePoint",
+   "type": "system",
+   "domain": "dom-de",
+   "aliases": [
+    "microsoft sharepoint"
+   ],
+   "source": true
+  },
+  {
+   "id": "system.salesforce",
+   "label": "Salesforce",
+   "type": "system",
+   "domain": "dom-de",
+   "aliases": [
+    "sfdc"
+   ],
+   "source": true
+  },
+  {
+   "id": "system.hubspot",
+   "label": "HubSpot",
+   "type": "system",
+   "domain": "dom-de",
+   "source": true
+  },
+  {
+   "id": "system.sap",
+   "label": "SAP",
+   "type": "system",
+   "domain": "dom-de",
+   "source": true
+  },
+  {
+   "id": "system.odoo",
+   "label": "Odoo",
+   "type": "system",
+   "domain": "dom-de",
+   "source": true
+  },
+  {
+   "id": "system.google-drive",
+   "label": "Google Drive",
+   "type": "system",
+   "domain": "dom-de",
+   "aliases": [
+    "gdrive"
+   ],
+   "source": true
+  },
+  {
+   "id": "system.notion",
+   "label": "Notion",
+   "type": "system",
+   "domain": "dom-de",
+   "source": true
+  },
+  {
+   "id": "usecase.churn-prediction",
+   "label": "Churn prediction",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "churn",
+    "attrition",
+    "customer churn",
+    "prediction du churn",
+    "churn model"
+   ],
+   "useCase": "tabular_ml"
+  },
+  {
+   "id": "usecase.fraud-detection",
+   "label": "Fraud detection",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "fraud",
+    "fraude",
+    "detection de fraude"
+   ],
+   "useCase": "tabular_ml"
+  },
+  {
+   "id": "usecase.credit-scoring",
+   "label": "Credit scoring",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "risk scoring",
+    "scoring de credit",
+    "credit risk",
+    "risk quantification"
+   ],
+   "useCase": "tabular_ml"
+  },
+  {
+   "id": "usecase.demand-forecasting",
+   "label": "Demand forecasting",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "demand forecast",
+    "sales forecasting",
+    "prevision de la demande",
+    "previsions de ventes",
+    "forecasting",
+    "inventory planning"
+   ],
+   "useCase": "forecasting",
+   "broader": "concept.time-series-forecasting"
+  },
+  {
+   "id": "usecase.anomaly-detection",
+   "label": "Anomaly detection",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "detection d anomalies",
+    "outlier detection"
+   ]
+  },
+  {
+   "id": "usecase.recommender",
+   "label": "Recommender systems",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "recommendation engine",
+    "recommender",
+    "systeme de recommandation",
+    "recsys",
+    "recbole"
+   ]
+  },
+  {
+   "id": "usecase.customer-segmentation",
+   "label": "Customer segmentation",
+   "type": "usecase",
+   "domain": "dom-ml",
+   "aliases": [
+    "clustering clients",
+    "segmentation client",
+    "clustering"
+   ]
+  },
+  {
+   "id": "usecase.document-extraction",
+   "label": "Document extraction",
+   "type": "usecase",
+   "domain": "dom-llm",
+   "aliases": [
+    "invoice extraction",
+    "extraction de documents",
+    "document processing",
+    "rfp triage",
+    "document triage",
+    "appels d offres"
+   ],
+   "useCase": "doc_intelligence"
+  },
+  {
+   "id": "usecase.dashboards",
+   "label": "Dashboards & reporting",
+   "type": "usecase",
+   "domain": "dom-de",
+   "aliases": [
+    "dashboard",
+    "dashboards",
+    "tableau de bord",
+    "tableaux de bord",
+    "reporting",
+    "bi"
+   ],
+   "useCase": "analytics_bi"
+  },
+  {
+   "id": "sector.fintech",
+   "label": "FinTech",
+   "type": "sector",
+   "domain": "dom-other",
+   "aliases": [
+    "banque",
+    "banking",
+    "finance",
+    "insurance",
+    "assurance"
+   ]
+  },
+  {
+   "id": "sector.retail",
+   "label": "Retail",
+   "type": "sector",
+   "domain": "dom-other",
+   "aliases": [
+    "e commerce",
+    "ecommerce",
+    "commerce de detail",
+    "supply chain",
+    "logistics"
+   ]
+  },
+  {
+   "id": "sector.healthcare",
+   "label": "Healthcare / MedTech",
+   "type": "sector",
+   "domain": "dom-other",
+   "aliases": [
+    "sante",
+    "medtech",
+    "healthtech",
+    "medical"
+   ]
+  },
+  {
+   "id": "sector.telecom",
+   "label": "Telecom",
+   "type": "sector",
+   "domain": "dom-other",
+   "aliases": [
+    "telecommunications",
+    "operateur telecom"
+   ]
+  },
+  {
+   "id": "sector.energy",
+   "label": "Energy",
+   "type": "sector",
+   "domain": "dom-other",
+   "aliases": [
+    "energie",
+    "utilities"
+   ]
+  },
+  {
+   "id": "sector.public",
+   "label": "Public sector",
+   "type": "sector",
+   "domain": "dom-other",
+   "aliases": [
+    "secteur public",
+    "government",
+    "administration"
+   ]
+  },
+  {
+   "id": "spoken.english",
+   "label": "English",
+   "type": "spoken",
+   "domain": "dom-other",
+   "aliases": [
+    "anglais"
+   ]
+  },
+  {
+   "id": "spoken.french",
+   "label": "French",
+   "type": "spoken",
+   "domain": "dom-other",
+   "aliases": [
+    "francais"
+   ]
+  },
+  {
+   "id": "spoken.arabic",
+   "label": "Arabic",
+   "type": "spoken",
+   "domain": "dom-other",
+   "aliases": [
+    "arabe"
+   ]
+  },
+  {
+   "id": "concept.data-engineering",
+   "label": "Data engineering",
+   "type": "concept",
+   "domain": "dom-de",
+   "aliases": [
+    "ingenierie des donnees",
+    "data engineer"
+   ]
+  },
+  {
+   "id": "method.data-profiling",
+   "label": "Data profiling",
+   "type": "method",
+   "domain": "dom-de",
+   "aliases": [
+    "profilage des donnees",
+    "data profile",
+    "data audit skills"
+   ]
+  },
+  {
+   "id": "method.model-validation",
+   "label": "Model validation",
+   "type": "method",
+   "domain": "dom-ml",
+   "aliases": [
+    "model evaluation",
+    "validation de modeles",
+    "evaluation de modeles",
+    "model testing",
+    "model assessment"
+   ]
+  },
+  {
+   "id": "concept.api-integration",
+   "label": "API integration",
+   "type": "concept",
+   "domain": "dom-ops",
+   "aliases": [
+    "integration d api",
+    "api integrations",
+    "integration api",
+    "systems integration"
+   ]
+  },
+  {
+   "id": "concept.time-series-forecasting",
+   "label": "Time series forecasting",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "prevision de series temporelles",
+    "forecasting time series",
+    "time series prediction"
+   ],
+   "broader": "concept.machine-learning"
+  },
+  {
+   "id": "concept.technical-writing",
+   "label": "Technical writing",
+   "type": "concept",
+   "domain": "dom-other",
+   "aliases": [
+    "documentation",
+    "redaction technique",
+    "technical documentation",
+    "documentation technique"
+   ]
+  },
+  {
+   "id": "concept.data-protection",
+   "label": "Data protection",
+   "type": "concept",
+   "domain": "dom-gov",
+   "aliases": [
+    "protection des donnees",
+    "data privacy",
+    "privacy",
+    "confidentialite des donnees"
+   ]
+  },
+  {
+   "id": "concept.predictive-modeling",
+   "label": "Predictive modeling",
+   "type": "concept",
+   "domain": "dom-ml",
+   "aliases": [
+    "modelisation predictive",
+    "predictive analytics",
+    "predictive models"
+   ],
+   "broader": "concept.machine-learning"
+  }
+ ]
+}

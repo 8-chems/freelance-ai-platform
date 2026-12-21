@@ -1,0 +1,21 @@
+project_name = "freelance-ai"
+environment  = "prod"
+aws_region   = "eu-north-1"
+
+# Set to false for multi-AZ NAT high availability in production
+single_nat_gateway = true
+
+# RDS PostgreSQL 16
+db_instance_class    = "db.t4g.micro"
+db_allocated_storage = 20
+
+# ECS Fargate sizing
+web_cpu              = 512
+web_memory           = 1024
+web_desired_count    = 1
+worker_cpu           = 256
+worker_memory        = 512
+worker_desired_count = 1
+
+# Optional: set ACM certificate ARN to enable HTTPS on the ALB
+# acm_certificate_arn = "arn:aws:acm:eu-north-1:123456789012:certificate/..."

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "problem_framing",
+    "name": "Problem framing",
+    "category": "discovery",
+    "requiredInputs": [],
+    "questions": [
+      {
+        "field": "business_goal",
+        "text": "What primary business outcome & ROI are you targeting (e.g. reduce churn by 15%, cut stockouts)?",
+        "required": true
+      },
+      {
+        "field": "target_kpi",
+        "text": "Which measurable KPI will define project success?",
+        "required": false
+      },
+      {
+        "field": "has_data",
+        "text": "Do you already have accessible historical data for this problem?",
+        "required": true
+      }
+    ],
+    "requiredSkills": ["data-science"],
+    "hours": {
+      "min": 2,
+      "likely": 4,
+      "max": 8
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "go_no_go",
+    "name": "Go / no-go decision",
+    "category": "decision",
+    "requiredInputs": ["business_goal"],
+    "questions": [
+      {
+        "field": "target_timeline",
+        "text": "What is your target go-live timeline?",
+        "required": true
+      },
+      {
+        "field": "budget_range",
+        "text": "What is your allocated budget envelope?",
+        "required": true
+      }
+    ],
+    "requiredSkills": ["data-science"],
+    "hours": {
+      "min": 1,
+      "likely": 2,
+      "max": 4
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "privacy_review",
+    "name": "Privacy and compliance review",
+    "category": "assessment",
+    "requiredInputs": ["has_data"],
+    "questions": [
+      {
+        "field": "contains_personal_data",
+        "text": "Does the data contain personal data?",
+        "required": true
+      }
+    ],
+    "requiredSkills": ["data-governance"],
+    "hours": {
+      "min": 2,
+      "likely": 4,
+      "max": 8
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "data_audit",
+    "name": "Data audit",
+    "category": "assessment",
+    "requiredInputs": ["has_data"],
+    "questions": [
+      {
+        "field": "data_volume_quality",
+        "text": "Where is the data stored today (Snowflake, Postgres, CSVs) and how clean is it?",
+        "required": false
+      }
+    ],
+    "requiredSkills": ["data-engineering"],
+    "hours": {
+      "min": 4,
+      "likely": 8,
+      "max": 16
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "data_collection",
+    "name": "Data collection plan",
+    "category": "development",
+    "requiredInputs": [],
+    "questions": [],
+    "requiredSkills": ["data-engineering"],
+    "hours": {
+      "min": 6,
+      "likely": 12,
+      "max": 30
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "modeling",
+    "name": "Modeling and experiments",
+    "category": "development",
+    "requiredInputs": ["has_data"],
+    "questions": [
+      {
+        "field": "uses_llm",
+        "text": "Does the solution require an LLM / generative AI component?",
+        "required": true
+      }
+    ],
+    "requiredSkills": ["machine-learning"],
+    "hours": {
+      "min": 8,
+      "likely": 20,
+      "max": 50
+    },
+    "optional": false,
+    "maxVisits": 3
+  },
+  {
+    "id": "llm_evaluation",
+    "name": "LLM / model evaluation",
+    "category": "validation",
+    "requiredInputs": [],
+    "questions": [],
+    "requiredSkills": ["machine-learning"],
+    "hours": {
+      "min": 4,
+      "likely": 8,
+      "max": 16
+    },
+    "optional": true,
+    "maxVisits": 1
+  },
+  {
+    "id": "integration",
+    "name": "Integration",
+    "category": "integration",
+    "requiredInputs": [],
+    "questions": [
+      {
+        "field": "preferred_tech_stack",
+        "text": "What is your preferred cloud, CRM/ERP, or tech stack (AWS, Snowflake, HubSpot, SAP)?",
+        "required": false
+      }
+    ],
+    "requiredSkills": ["backend"],
+    "hours": {
+      "min": 8,
+      "likely": 16,
+      "max": 40
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "deployment",
+    "name": "Deployment",
+    "category": "deployment",
+    "requiredInputs": [],
+    "questions": [
+      {
+        "field": "deployment_mode",
+        "text": "How should the solution be delivered in production (REST API, batch job, embedded UI)?",
+        "required": false
+      }
+    ],
+    "requiredSkills": ["mlops"],
+    "hours": {
+      "min": 4,
+      "likely": 8,
+      "max": 20
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "handover",
+    "name": "Handover and documentation",
+    "category": "documentation",
+    "requiredInputs": [],
+    "questions": [],
+    "requiredSkills": ["data-science"],
+    "hours": {
+      "min": 2,
+      "likely": 4,
+      "max": 8
+    },
+    "optional": false,
+    "maxVisits": 1
+  },
+  {
+    "id": "done",
+    "name": "Project delivered",
+    "category": "terminal",
+    "requiredInputs": [],
+    "questions": [],
+    "requiredSkills": [],
+    "hours": {
+      "min": 0,
+      "likely": 0,
+      "max": 0
+    },
+    "optional": false,
+    "maxVisits": 1
+  }
+]

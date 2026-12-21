@@ -1,0 +1,126 @@
+[
+  {
+    "id": "t1",
+    "from": "problem_framing",
+    "to": "go_no_go",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t2",
+    "from": "go_no_go",
+    "to": "privacy_review",
+    "when": {
+      "==": [
+        {
+          "var": "has_data"
+        },
+        true
+      ]
+    },
+    "priority": 1,
+    "kind": "alternative"
+  },
+  {
+    "id": "t3",
+    "from": "go_no_go",
+    "to": "data_collection",
+    "when": {
+      "==": [
+        {
+          "var": "has_data"
+        },
+        false
+      ]
+    },
+    "priority": 0,
+    "kind": "alternative"
+  },
+  {
+    "id": "t4",
+    "from": "privacy_review",
+    "to": "data_audit",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t5",
+    "from": "data_audit",
+    "to": "modeling",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t6",
+    "from": "data_collection",
+    "to": "modeling",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t7",
+    "from": "modeling",
+    "to": "llm_evaluation",
+    "when": {
+      "==": [
+        {
+          "var": "uses_llm"
+        },
+        true
+      ]
+    },
+    "priority": 1,
+    "kind": "alternative"
+  },
+  {
+    "id": "t8",
+    "from": "modeling",
+    "to": "integration",
+    "when": {
+      "==": [
+        {
+          "var": "uses_llm"
+        },
+        false
+      ]
+    },
+    "priority": 0,
+    "kind": "alternative"
+  },
+  {
+    "id": "t9",
+    "from": "llm_evaluation",
+    "to": "integration",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t10",
+    "from": "integration",
+    "to": "deployment",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t11",
+    "from": "deployment",
+    "to": "handover",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  },
+  {
+    "id": "t12",
+    "from": "handover",
+    "to": "done",
+    "when": null,
+    "priority": 0,
+    "kind": "sequence"
+  }
+]
