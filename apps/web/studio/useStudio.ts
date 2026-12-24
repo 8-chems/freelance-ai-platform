@@ -264,10 +264,11 @@ export function useStudio(freelancerSlug?: string) {
     }
     const qCvUrl = params.get("cvUrl")?.trim();
     if (qCvUrl) {
-      void handleImportJsonUrl(qCvUrl);
+      void handleImportJsonUrl(qCvUrl, { skipDiscovery: true });
     } else if (freelancerSlug === "chems") {
       void handleImportJsonUrl(
         "https://raw.githubusercontent.com/8-chems/myportfolio-src/main/cv.json",
+        { skipDiscovery: true },
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -275,25 +276,9 @@ export function useStudio(freelancerSlug?: string) {
 
   const loadInitial = useCallback(() => {
     setError(null);
-    const initialBrief = REALISTIC_SCENARIOS[0]?.cahierDesCharges ?? "";
-    const tasks: [Promise<MethodologyGraph>, Promise<DiscoveryResponse | null>] = [
-      callMcpTool<MethodologyGraph>("get_methodology_graph", {}, {}),
-      initialBrief
-        ? callMcpTool<DiscoveryResponse>(
-            "discover_project_intelligent",
-            { cahierText: initialBrief, facts: [], history: [], hoursPerWeek: 30 },
-            {},
-          )
-        : Promise.resolve(null),
-    ];
-    Promise.all(tasks)
-      .then(([g, res]) => {
+    callMcpTool<MethodologyGraph>("get_methodology_graph", {}, {})
+      .then((g) => {
         setGraph(g);
-        if (res) {
-          setPlan(res);
-          setEstimate(res.estimate);
-          setPlanVersion(1);
-        }
       })
       .catch((e) => {
         lastAction.current = loadInitial;
@@ -337,7 +322,10 @@ export function useStudio(freelancerSlug?: string) {
     }
   }
 
-  async function applyParsedCv(parsed: ReturnType<typeof parseCvImport>) {
+  async function applyParsedCv(
+    parsed: ReturnType<typeof parseCvImport>,
+    opts?: { skipDiscovery?: boolean },
+  ) {
     if (parsed.name) setFreelancerName(parsed.name);
     if (parsed.cvText) setCvText(parsed.cvText);
     if (Object.keys(parsed.settingsPatch).length > 0) {
@@ -348,8 +336,10 @@ export function useStudio(freelancerSlug?: string) {
     setFacts(parsed.facts);
     setCitedFactIds(new Set());
     setShowCvEditor(false);
-    await runIntelligentDiscovery(cahier, discoveryLog, parsed.facts, hrs);
-    triggerGraphAnimation("freelance");
+    if (!opts?.skipDiscovery) {
+      await runIntelligentDiscovery(cahier, discoveryLog, parsed.facts, hrs);
+      triggerGraphAnimation("freelance");
+    }
   }
 
   async function handleImportJson(rawJsonText: string) {
@@ -366,7 +356,7 @@ export function useStudio(freelancerSlug?: string) {
     }
   }
 
-  async function handleImportJsonUrl(url: string) {
+  async function handleImportJsonUrl(url: string, opts?: { skipDiscovery?: boolean }) {
     setError(null);
     setLoading("ingest");
     try {
@@ -402,7 +392,7 @@ export function useStudio(freelancerSlug?: string) {
         }
       }
       const parsed = parseCvImport(data);
-      await applyParsedCv(parsed);
+      await applyParsedCv(parsed, opts);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

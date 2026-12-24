@@ -36,6 +36,7 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
 
   const [step, setStep] = useState<Step>("cv");
   const [visitedPastPlan, setVisitedPastPlan] = useState(false);
+  const [visitedEstimate, setVisitedEstimate] = useState(false);
   const [priorityField, setPriorityField] = useState<FieldId | undefined>();
   const [zoomIdx, setZoomIdx] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
@@ -169,10 +170,10 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
   }, [s.approved]);
 
   const done: Record<Step, boolean> = {
-    cv: s.facts.length > 0,
+    cv: isClientView ? s.chat.length > 0 : s.facts.length > 0,
     brief: Boolean(s.plan) && !s.plan?.nextQuestion,
     plan: s.approved || (Boolean(s.plan) && (visitedPastPlan || s.reviewLog.length > 0)),
-    estimate: Boolean(s.estimate),
+    estimate: Boolean(s.estimate) && visitedEstimate,
     pitch: Boolean(s.pitch),
   };
 
@@ -343,7 +344,10 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
           <Tabs
             items={stepItems}
             value={step}
-            onChange={setStep}
+            onChange={(nextStep) => {
+              if (nextStep === "estimate") setVisitedEstimate(true);
+              setStep(nextStep);
+            }}
             label={t("steps.nav")}
             prefix="step"
             className="stepper"
@@ -401,14 +405,30 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
             >
               {t("common.back")}
             </button>
-            <button
-              type="button"
-              className="btn-ghost"
-              aria-expanded={showGraphs}
-              onClick={() => setShowGraphs((v) => !v)}
-            >
-              {showGraphs ? t("steps.hideGraphs") : t("steps.showGraphs")}
-            </button>
+            <div className="row">
+              <button
+                type="button"
+                className="btn-ghost"
+                aria-expanded={showGraphs}
+                onClick={() => setShowGraphs((v) => !v)}
+              >
+                {showGraphs ? t("steps.hideGraphs") : t("steps.showGraphs")}
+              </button>
+              <button
+                type="button"
+                className="btn-ghost"
+                title={t("header.resetClientTitle")}
+                onClick={() => {
+                  s.handleResetClientSession();
+                  setVisitedPastPlan(false);
+                  setVisitedEstimate(false);
+                  setKgChoice("live");
+                  setStep("cv");
+                }}
+              >
+                ↺ {t("header.resetClient")}
+              </button>
+            </div>
             <button
               type="button"
               className={done[step] ? "btn-primary" : "btn-ghost"}
@@ -416,6 +436,7 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
               onClick={() => {
                 if (!next) return;
                 if (step === "plan") setVisitedPastPlan(true);
+                if (next === "estimate" || step === "estimate") setVisitedEstimate(true);
                 setStep(next);
               }}
             >
