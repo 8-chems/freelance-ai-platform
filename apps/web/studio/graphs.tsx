@@ -114,13 +114,11 @@ export function FreelanceGraphViz({
     if (!row) return;
     setSelectedKey(row.fact.id);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById(`fact-node-${row.fact.id}`)
-      ?.scrollIntoView({
-        block: "nearest",
-        inline: "center",
-        behavior: reduce ? "auto" : "smooth",
-      });
+    document.getElementById(`fact-node-${row.fact.id}`)?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+      behavior: reduce ? "auto" : "smooth",
+    });
   }, [focus, rows]);
 
   if (facts.length === 0) {
@@ -327,14 +325,8 @@ export function FreelanceGraphViz({
               const label = res.term ? res.term.label : res.proposal.label;
               const eco = economics?.get(label);
               const ecoText = (e: SkillEconomics) => {
-                const rate = Math.round(e.ratePerHour);
                 const weeks = weeksLabel(e.weeks);
-                if (!weeks) return tk("rateOnly", { rate, cur: e.currency });
-                return tk(e.fixedOnly ? "rateFixed" : "ratePeriod", {
-                  rate,
-                  cur: e.currency,
-                  weeks,
-                });
+                return weeks ? tk("weeks", { range: weeks }) : "";
               };
               const predicate = predicateText(fact.predicate, tv);
               const sub = [
@@ -388,7 +380,7 @@ export function FreelanceGraphViz({
                   <text x={FL.factX + 16} y={y + 35} fontSize={11} fill="#a1a1aa">
                     {truncate(sub, res.status === "new" ? 24 : 34)}
                   </text>
-                  {eco && (
+                  {eco && ecoText(eco) && (
                     <text
                       x={FL.factX + 16}
                       y={y + 49}
@@ -523,17 +515,9 @@ function FactDetail({
         </p>
       )}
       {eco && (
-        <p>
-          <strong>
-            {tk(eco.fixedOnly ? "fixedEq" : "perHourValue", {
-              rate: Math.round(eco.ratePerHour),
-              cur: eco.currency,
-            })}
-          </strong>
-          {eco.weeks ? ` · ${tk("weeks", { range: weeksLabel(eco.weeks) })}` : ""}{" "}
-          <span className="muted">
-            ({eco.tasks.join(", ")} · {tk("hours", { min: eco.hours[0], max: eco.hours[1] })})
-          </span>
+        <p className="muted">
+          {eco.weeks ? <strong>{tk("weeks", { range: weeksLabel(eco.weeks) })} · </strong> : null}
+          {eco.tasks.join(", ")} · {tk("hours", { min: eco.hours[0], max: eco.hours[1] })}
         </p>
       )}
       {res.status !== "new" && res.matchedBy !== "label" && (

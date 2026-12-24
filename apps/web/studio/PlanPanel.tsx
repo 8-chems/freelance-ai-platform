@@ -113,7 +113,7 @@ export function PlanPanel({
     const msg = tr("askTier", {
       tier: t(`tier.${tier.id}`),
       hours: tier.hours,
-      price: fmt(tier.priceCents / 100, cur),
+      price: `${tier.days}d`,
     });
     setSelectedTierId(tier.id);
     setFeedback(msg);
@@ -271,7 +271,6 @@ export function PlanPanel({
                   <span>
                     {te("unitHours", { value: tier.hours })} · {t("tierDays", { days: tier.days })}
                   </span>
-                  <span className="ok">{fmt(tier.priceCents / 100, cur)}</span>
                   {budget.suggestedTier === tier.id && (
                     <span className="fit fits">{t("tierSuggested")}</span>
                   )}

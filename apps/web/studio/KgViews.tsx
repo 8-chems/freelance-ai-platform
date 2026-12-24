@@ -179,6 +179,9 @@ export function TaskTable({ k }: { k: Knowledge }) {
       ? ([Math.ceil(totals.h[0] / cap), Math.ceil(totals.h[1] / cap)] as [number, number])
       : null;
   const cur = k.tasks[0]?.currency ?? "EUR";
+  void rate;
+  void range;
+  void cur;
   return (
     <div className="table-wrap">
       <table className="kg-table">
@@ -187,8 +190,6 @@ export function TaskTable({ k }: { k: Knowledge }) {
             <th>{t("colTask")}</th>
             <th>{t("colSkill")}</th>
             <th>{t("colHours")}</th>
-            <th>{t("colRate")}</th>
-            <th>{t("colCost")}</th>
             <th>{t("colPeriod")}</th>
             <th>{t("colRule")}</th>
           </tr>
@@ -199,11 +200,6 @@ export function TaskTable({ k }: { k: Knowledge }) {
               <td>{e.task}</td>
               <td>{e.skill}</td>
               <td>{t("hours", { min: e.hours[0], max: e.hours[1] })}</td>
-              <td title={e.fallback ? t("fallbackRate") : undefined}>
-                {rate.task(e)}
-                {e.fallback ? " *" : ""}
-              </td>
-              <td>{range(e.cost[0], e.cost[1], e.currency)}</td>
               <td>{e.weeks ? t("weeks", { range: weeksLabel(e.weeks) }) : "—"}</td>
               <td>
                 <RuleBadge rule={ruleOf.get(e.task) ?? ""} />
@@ -215,8 +211,6 @@ export function TaskTable({ k }: { k: Knowledge }) {
           <tr>
             <td colSpan={2}>{t("total")}</td>
             <td>{t("hours", { min: totals.h[0], max: totals.h[1] })}</td>
-            <td />
-            <td>{range(totals.c[0], totals.c[1], cur)}</td>
             <td>{totalWeeks ? t("weeks", { range: weeksLabel(totalWeeks) }) : "—"}</td>
             <td />
           </tr>
@@ -232,10 +226,12 @@ export function ClientKgView({ k }: { k: Knowledge }) {
   if (!c) return <p className="notice muted">{t("noRequest")}</p>;
 
   const inferred = k.client.filter(
-    (x) => x.status === "inferred" && x.predicate !== "REQUIRES_TASK",
+    (x) =>
+      x.status === "inferred" &&
+      x.predicate !== "REQUIRES_TASK" &&
+      x.predicate !== "ESTIMATED_COST_BAND",
   );
   const stated = k.client.filter((x) => x.status === "asserted");
-  const costBand = k.client.find((x) => x.predicate === "ESTIMATED_COST_BAND")?.object;
 
   return (
     <div className="stack">
@@ -243,10 +239,6 @@ export function ClientKgView({ k }: { k: Knowledge }) {
         <div>
           <span className="muted">{t("summaryEffort")}</span>
           <b>{c.effort ? t("hours", { min: c.effort[0], max: c.effort[1] }) : "—"}</b>
-        </div>
-        <div>
-          <span className="muted">{t("summaryCost")}</span>
-          <b>{costBand ?? "—"}</b>
         </div>
         <div>
           <span className="muted">{t("summaryCompliance")}</span>
@@ -354,7 +346,6 @@ export function FreelancerKgView({
               <th>{t("colLevel")}</th>
               <th>{t("colYears")}</th>
               <th>{t("colHow")}</th>
-              <th>{t("colRate")}</th>
               <th>{t("colPeriod")}</th>
             </tr>
           </thead>
@@ -377,9 +368,6 @@ export function FreelancerKgView({
                     {s.origin === "inferred"
                       ? t("howInherited", { why: s.via ?? "" })
                       : t("howAsserted")}
-                  </td>
-                  <td title={e?.fallback ? t("fallbackRate") : undefined}>
-                    {e ? `${rate.skill(e)}${e.fallback ? " *" : ""}` : "—"}
                   </td>
                   <td>{e?.weeks ? t("weeks", { range: weeksLabel(e.weeks) }) : "—"}</td>
                 </tr>
@@ -413,31 +401,6 @@ export function FreelancerKgView({
             </div>
           )}
         </div>
-      )}
-
-      <h3>{t("rateCardTitle")}</h3>
-      {f.rateCard.length === 0 ? (
-        <p className="muted">{t("noRateCard")}</p>
-      ) : (
-        <ul className="muted compact">
-          {f.rateCard.map((p) => (
-            <li key={p.name}>
-              {p.unit === "fixed"
-                ? t("priceFixed", {
-                    name: p.name.replace(/^Price: /, ""),
-                    amount: fmtNum(p.amount),
-                    cur: p.currency,
-                  })
-                : t("priceHourly", {
-                    name: p.name.replace(/^Price: /, ""),
-                    amount: fmtNum(p.amount),
-                    cur: p.currency,
-                  })}
-              {p.covers.length > 0 && ` · ${t("packageCovers", { count: p.covers.length })}`}
-            </li>
-          ))}
-          {pkg ? null : null}
-        </ul>
       )}
 
       {inferred.length > 0 && (
@@ -520,7 +483,13 @@ function MatchCard({
                 className={c.score < 0.5 ? "low" : undefined}
               />
             </div>
-            <div className="muted small-text">{c.explanation}</div>
+            <div className="muted small-text">
+              {c.id === "M3"
+                ? c.score >= 1
+                  ? "Fits within budget"
+                  : "Exceeds stated budget"
+                : c.explanation}
+            </div>
             {c.skillDetails && c.skillDetails.length > 0 && (
               <div className="row" style={{ marginTop: 4 }}>
                 {c.skillDetails.map((sd) => (
