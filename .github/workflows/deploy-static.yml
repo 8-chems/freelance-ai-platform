@@ -46,8 +46,19 @@ jobs:
         with:
           path: apps/web/out
 
+      - name: Check optional portfolio sync token
+        id: sync_check
+        env:
+          PORTFOLIO_PUSH_TOKEN: ${{ secrets.PORTFOLIO_PUSH_TOKEN }}
+        run: |
+          if [ -n "$PORTFOLIO_PUSH_TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout myportfolio-src (optional cross-repo sync)
-        if: ${{ secrets.PORTFOLIO_PUSH_TOKEN != '' }}
+        if: steps.sync_check.outputs.enabled == 'true'
         uses: actions/checkout@v4
         with:
           repository: 8-chems/myportfolio-src
@@ -55,7 +66,7 @@ jobs:
           path: myportfolio-src
 
       - name: Sync static files to myportfolio-src/ai-studio
-        if: ${{ secrets.PORTFOLIO_PUSH_TOKEN != '' }}
+        if: steps.sync_check.outputs.enabled == 'true'
         run: |
           rm -rf myportfolio-src/ai-studio
           mkdir -p myportfolio-src/ai-studio
