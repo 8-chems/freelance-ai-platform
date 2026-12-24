@@ -73,6 +73,28 @@ export function getStoredIdToken(): string | null {
   return loadStoredVisitor()?.idToken ?? null;
 }
 
+export function trackBriefTest(payload: { brief: string; preset?: string; source?: string }) {
+  const token = getStoredIdToken();
+  if (!token) return;
+  const brief = payload.brief.trim();
+  if (!brief) return;
+  void fetch(`${WORKER_BASE}/event`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      event: "brief_test",
+      brief: brief.slice(0, 1000),
+      ...(payload.preset ? { preset: payload.preset } : {}),
+      source: payload.source ?? "ai-estimator",
+    }),
+  }).catch(() => {
+    /* non-fatal telemetry */
+  });
+}
+
 export function useGoogleVisitor() {
   const [visitor, setVisitor] = useState<GoogleVisitor | null>(null);
   const [ready, setReady] = useState(false);

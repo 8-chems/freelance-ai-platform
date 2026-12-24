@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackBriefTest } from "./GoogleSignInGate";
 import type { FieldId } from "./advisor";
 import { BRIEF_TEMPLATE, extractFactsLocally, parseCvImport } from "./cvProfile";
 import type { ClientProfile, MethodologyGraph, PlanResult } from "./graphs";
@@ -530,6 +531,9 @@ export function useStudio(freelancerSlug?: string) {
     setLoading("plan");
     try {
       await runIntelligentDiscovery(p.cahierDesCharges, [], facts, availabilityHours);
+      if (freelancerSlug || lockedClientView || viewMode === "client") {
+        trackBriefTest({ brief: p.cahierDesCharges, preset: p.id });
+      }
       triggerGraphAnimation("project");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -593,6 +597,9 @@ export function useStudio(freelancerSlug?: string) {
     setLoading("plan");
     try {
       await runIntelligentDiscovery(cahier, discoveryLog, facts, availabilityHours);
+      if (freelancerSlug || lockedClientView || viewMode === "client") {
+        trackBriefTest({ brief: cahier, preset: selectedPreset });
+      }
       triggerGraphAnimation("project");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

@@ -21,7 +21,7 @@
   "auth": {
     "title": "Connectez-vous pour accéder à l’Assistant IA & Estimateur",
     "subtitle": "Continuez avec votre compte Google pour poser des questions, analyser un cahier des charges et obtenir une estimation.",
-    "privacy": "Confidentialité (RGPD) : la connexion partage votre nom et votre adresse e-mail Google avec Chemseddine Berbague uniquement pour savoir qui utilise cet outil et vous recontacter si vous le souhaitez.",
+    "privacy": "Confidentialité (RGPD) : la connexion partage votre nom et votre adresse e-mail Google avec Chemseddine Berbague. Lorsque vous lancez un test de cahier des charges, votre identité et le texte du besoin sont enregistrés (Cloudflare KV) et envoyés via une notification privée (Discord) uniquement pour savoir qui teste l’estimateur et vous recontacter si pertinent. Pour demander la suppression de vos données, contactez Chemseddine Berbague.",
     "signOut": "Se déconnecter",
     "scriptError": "Impossible de charger Google Sign-In. Vérifiez votre connexion ou bloqueur de publicité puis rechargez la page."
   },

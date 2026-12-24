@@ -21,7 +21,7 @@
   "auth": {
     "title": "Sign in to access the AI Estimator & Experience Assistant",
     "subtitle": "Continue with your Google account to ask questions, analyze a project brief, and view tailored estimates.",
-    "privacy": "Privacy notice (GDPR): Signing in shares your Google name and email with Chemseddine Berbague solely to understand who uses this tool and follow up if you request it.",
+    "privacy": "Privacy notice (GDPR): Signing in shares your Google name and email with Chemseddine Berbague. When you run a project brief test, your identity and brief text are stored securely (Cloudflare KV) and sent as a private notification (Discord) solely to understand who is testing the estimator and follow up if relevant. To request deletion of your data, contact Chemseddine Berbague.",
     "signOut": "Sign out",
     "scriptError": "Could not load Google Sign-In. Please check your network or ad blocker and refresh the page."
   },
