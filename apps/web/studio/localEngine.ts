@@ -294,23 +294,18 @@ function runDiscoveryLocal(args: Record<string, unknown>) {
   };
 }
 
-function answerQuestionLocal(
-  question: string,
-  facts: Fact[],
-): { answer: string; citationsValid: boolean } {
-  if (facts.length === 0) {
-    return {
-      answer: "No experience facts are loaded yet. Please load a profile first.",
-      citationsValid: true,
-    };
-  }
+const PORTFOLIO_CHAT_PROXY =
+  process.env.NEXT_PUBLIC_CHAT_PROXY_URL?.trim() ||
+  "https://portfolio-chat.8-chems.workers.dev/chat";
+
+function retrieveRelevantExperience(question: string, facts: Fact[]): Fact[] {
   const tokens = question
     .toLowerCase()
     .split(/[^a-z0-9+#.-]+/)
     .filter((t) => t.length >= 2);
   const mentioned = BASE_VOCABULARY.mentioned(question, true);
 
-  const scored = facts
+  return facts
     .map((f) => {
       const hay = `${f.objectId} ${f.predicate} ${f.source?.quote ?? ""}`.toLowerCase();
       let score = 0;
@@ -321,7 +316,21 @@ function answerQuestionLocal(
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
+    .slice(0, 8)
+    .map((x) => x.fact);
+}
+
+function answerQuestionLocal(
+  question: string,
+  facts: Fact[],
+): { answer: string; citationsValid: boolean } {
+  if (facts.length === 0) {
+    return {
+      answer: "No experience details are loaded yet. Please load a profile first.",
+      citationsValid: true,
+    };
+  }
+  const scored = retrieveRelevantExperience(question, facts);
 
   if (scored.length === 0) {
     return {
@@ -334,7 +343,7 @@ function answerQuestionLocal(
   }
 
   const lines = scored.map(
-    ({ fact }) =>
+    (fact) =>
       `- **${fact.objectId}**${fact.level ? ` (${fact.level})` : ""}${fact.yearsUsed ? `, ${fact.yearsUsed} yrs` : ""}: ${fact.source?.quote || fact.predicate}`,
   );
   return {
@@ -343,8 +352,65 @@ function answerQuestionLocal(
   };
 }
 
+/** Query the portfolio Cloudflare Worker LLM proxy with retrieved experience context; falls back locally. */
+export async function answerQuestionWithProxy(
+  question: string,
+  facts: Fact[],
+): Promise<{ answer: string; citationsValid: boolean }> {
+  if (facts.length === 0) {
+    return {
+      answer: "No experience details are loaded yet. Please load a profile first.",
+      citationsValid: true,
+    };
+  }
+
+  const relevant = retrieveRelevantExperience(question, facts);
+  const contextPool = relevant.length > 0 ? relevant : facts.slice(0, 12);
+  const contextText = contextPool
+    .map(
+      (f, i) =>
+        `[${i + 1}] ${f.objectId} (${f.predicate}${f.level ? `, ${f.level}` : ""}${f.yearsUsed ? `, ${f.yearsUsed} yrs` : ""}): ${f.source?.quote || f.objectId}`,
+    )
+    .join("\n");
+
+  const system = [
+    "You are an AI portfolio assistant answering client questions about Chemseddine Berbague's services and experience.",
+    "Use ONLY the numbered experience passages below as factual evidence. Do not invent skills, employers, metrics, or certifications.",
+    "Format the response clearly in concise Markdown using short paragraphs, **bold** key terms, and bullet points.",
+    "Do NOT mention 'CV', internal IDs, or bracketed citation markers like [fact:...]. Refer to 'experience' or 'services'.",
+    "",
+    "Documented experience:",
+    contextText,
+  ].join("\n");
+
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    const res = await fetch(PORTFOLIO_CHAT_PROXY, {
+      method: "POST",
+      signal: ctl.signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system,
+        messages: [{ role: "user", content: question }],
+      }),
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+    const data = (await res.json().catch(() => ({}))) as { content?: string };
+    const text = data.content?.trim();
+    if (!text) throw new Error("Empty LLM response");
+    return { answer: text, citationsValid: true };
+  } catch {
+    return answerQuestionLocal(question, facts);
+  }
+}
+
 /** Pure-TypeScript browser execution of all 5 MCP tools (used in static export or offline fallback). */
-export function runLocalMcpTool(toolName: string, args: Record<string, unknown>): unknown {
+export async function runLocalMcpTool(
+  toolName: string,
+  args: Record<string, unknown>,
+): Promise<unknown> {
   switch (toolName) {
     case "get_methodology_graph":
       return DEFAULT_GRAPH;
@@ -355,7 +421,7 @@ export function runLocalMcpTool(toolName: string, args: Record<string, unknown>)
     case "query_freelancer_profile": {
       const question = typeof args.question === "string" ? args.question : "";
       const facts = Array.isArray(args.facts) ? (args.facts as Fact[]) : [];
-      return answerQuestionLocal(question, facts);
+      return await answerQuestionWithProxy(question, facts);
     }
     case "discover_project_intelligent":
       return runDiscoveryLocal(args);
@@ -368,7 +434,12 @@ export function runLocalMcpTool(toolName: string, args: Record<string, unknown>)
         defaultHourlyRateCents: args.defaultHourlyRateCents,
       });
       const qa =
-        facts.length > 0 ? answerQuestionLocal(clientGoal || "relevant experience", facts) : null;
+        facts.length > 0
+          ? await answerQuestionWithProxy(
+              `Summarize relevant experience and services for: ${clientGoal || "this project"}`,
+              facts,
+            )
+          : null;
       return {
         experienceSummary: qa,
         planOfWork: discovery.planNodes,

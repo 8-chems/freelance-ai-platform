@@ -40,7 +40,7 @@ export async function callMcpTool<T>(
   headers: Record<string, string>,
 ): Promise<T> {
   if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
-    return runLocalMcpTool(toolName, args) as T;
+    return (await runLocalMcpTool(toolName, args)) as T;
   }
 
   try {
@@ -60,7 +60,7 @@ export async function callMcpTool<T>(
     });
 
     if (res.status === 404 || res.status === 405) {
-      return runLocalMcpTool(toolName, args) as T;
+      return (await runLocalMcpTool(toolName, args)) as T;
     }
 
     const raw = await res.text();
@@ -73,7 +73,7 @@ export async function callMcpTool<T>(
     return (text ? JSON.parse(text) : payload.result) as T;
   } catch (e) {
     if (e instanceof TypeError) {
-      return runLocalMcpTool(toolName, args) as T;
+      return (await runLocalMcpTool(toolName, args)) as T;
     }
     throw e;
   }
