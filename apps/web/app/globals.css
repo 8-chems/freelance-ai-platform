@@ -298,6 +298,18 @@ hr.divider {
 .btn-ghost,
 .chip {
   background: var(--surface-2);
+  color: var(--text);
+}
+.btn-primary.small,
+.btn-ghost.small {
+  padding: 0.25rem 0.65rem;
+  font-size: 12px;
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
 }
 .btn-ghost.icon {
   padding: 0.3rem 0.65rem;
@@ -564,13 +576,52 @@ button:disabled {
   gap: 0.35rem;
 }
 
+/* ---------- AI prose formatting ---------- */
+.ai-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  line-height: 1.55;
+}
+.ai-prose p,
+.ai-prose h4,
+.ai-prose ul,
+.ai-prose ol {
+  margin: 0;
+}
+.ai-prose h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.ai-prose ul,
+.ai-prose ol {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.ai-prose code {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.05rem 0.35rem;
+  font-size: 12px;
+}
+
 /* ---------- Graphs (always dark canvas, regardless of theme) ---------- */
 .graph-canvas {
   --bg: #0b0d14;
+  --surface: #12141d;
   --surface-2: #191c28;
   --border: #262a3a;
+  --border-strong: #3a4056;
   --text: #f4f4f5;
   --muted: #a1a1aa;
+  --accent: #6366f1;
+  --accent-strong: #4f46e5;
+  --accent-soft: #2b2d63;
+  --accent-text: #a5b4fc;
   color: var(--text);
   background: var(--bg);
   border-radius: var(--radius);

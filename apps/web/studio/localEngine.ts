@@ -21,24 +21,73 @@ const DEFAULT_GRAPH: MethodologyGraph = {
 
 const SKILL_ALIASES: Record<string, string[]> = {
   "data-science": [
-    "python", "pandas", "numpy", "prophet", "churn", "forecasting",
-    "time series", "scoring", "analytics", "statistics", "data science",
-    "data profiling", "technical writing",
+    "python",
+    "pandas",
+    "numpy",
+    "prophet",
+    "churn",
+    "forecasting",
+    "time series",
+    "scoring",
+    "analytics",
+    "statistics",
+    "data science",
+    "data profiling",
+    "technical writing",
   ],
   "machine-learning": [
-    "xgboost", "lightgbm", "pytorch", "scikit-learn", "prophet",
-    "time series forecasting", "predictive modeling", "model validation",
-    "ml", "rag", "llm", "langgraph", "gemini", "openai", "machine learning",
+    "xgboost",
+    "lightgbm",
+    "pytorch",
+    "scikit-learn",
+    "prophet",
+    "time series forecasting",
+    "predictive modeling",
+    "model validation",
+    "ml",
+    "rag",
+    "llm",
+    "langgraph",
+    "gemini",
+    "openai",
+    "machine learning",
   ],
   "data-engineering": [
-    "spark", "dbt", "snowflake", "postgresql", "pgvector",
-    "etl", "sql", "pandas", "pipeline", "data engineering", "data profiling",
+    "spark",
+    "dbt",
+    "snowflake",
+    "postgresql",
+    "pgvector",
+    "etl",
+    "sql",
+    "pandas",
+    "pipeline",
+    "data engineering",
+    "data profiling",
   ],
   "data-governance": [
-    "gdpr", "pii", "rls", "row-level security", "eu ai act",
-    "compliance", "privacy", "governance", "data protection",
+    "gdpr",
+    "pii",
+    "rls",
+    "row-level security",
+    "eu ai act",
+    "compliance",
+    "privacy",
+    "governance",
+    "data protection",
   ],
-  backend: ["api", "rest", "typescript", "node", "fastapi", "api integration", "rds", "s3", "postgresql", "backend"],
+  backend: [
+    "api",
+    "rest",
+    "typescript",
+    "node",
+    "fastapi",
+    "api integration",
+    "rds",
+    "s3",
+    "postgresql",
+    "backend",
+  ],
   mlops: ["aws", "ecs", "docker", "ci/cd", "kubernetes", "mlops", "fargate", "deployment"],
 };
 
@@ -48,7 +97,13 @@ function toOntologyFacts(facts: Fact[]): OntologyFact[] {
     id: f.id,
     tenantId: f.tenantId ?? "00000000-0000-0000-0000-000000000001",
     subjectId: f.subjectId ?? "freelancer",
-    predicate: (["HAS_SKILL", "WORKED_ON", "USED_TECHNOLOGY", "CAN_PROVIDE_SERVICE", "HAS_CERTIFICATION"].includes(f.predicate)
+    predicate: ([
+      "HAS_SKILL",
+      "WORKED_ON",
+      "USED_TECHNOLOGY",
+      "CAN_PROVIDE_SERVICE",
+      "HAS_CERTIFICATION",
+    ].includes(f.predicate)
       ? f.predicate
       : "HAS_SKILL") as OntologyFact["predicate"],
     objectId: f.objectId,
@@ -85,7 +140,10 @@ function expandFactsForMatching(facts: Fact[]): OntologyFact[] {
   return expanded;
 }
 
-function inferContextFromCahier(text?: string, history: { question: string; answer: string }[] = []): Record<string, unknown> {
+function inferContextFromCahier(
+  text?: string,
+  history: { question: string; answer: string }[] = [],
+): Record<string, unknown> {
   const full = [text ?? "", ...history.map((h) => `${h.question} ${h.answer}`)].join("\n");
   if (!full.trim()) return {};
   const lower = full.toLowerCase();
@@ -93,15 +151,29 @@ function inferContextFromCahier(text?: string, history: { question: string; answ
     business_goal: (text ?? full).split("\n")[0]?.slice(0, 140) || full.slice(0, 140),
   };
 
-  if (/\b(no labeled dataset|no clean data|no unified warehouse|must first be collected|greenfield|fragmented|no data yet)\b/.test(lower)) {
+  if (
+    /\b(no labeled dataset|no clean data|no unified warehouse|must first be collected|greenfield|fragmented|no data yet)\b/.test(
+      lower,
+    )
+  ) {
     inferred.has_data = false;
-  } else if (/\b(existing data|cleaned snowflake|years of|policy documents in sharepoint|historical tables|sales history|sap|sql|csv)\b/.test(lower)) {
+  } else if (
+    /\b(existing data|cleaned snowflake|years of|policy documents in sharepoint|historical tables|sales history|sap|sql|csv)\b/.test(
+      lower,
+    )
+  ) {
     inferred.has_data = true;
   }
 
-  if (/\b(no llm|no generative llm|no generative ai|classical time-series|gradient boosting only|no black-box)\b/.test(lower)) {
+  if (
+    /\b(no llm|no generative llm|no generative ai|classical time-series|gradient boosting only|no black-box)\b/.test(
+      lower,
+    )
+  ) {
     inferred.uses_llm = false;
-  } else if (/\b(rag|llm|generative ai|genai|ai assistant|triage|extraction assistant)\b/.test(lower)) {
+  } else if (
+    /\b(rag|llm|generative ai|genai|ai assistant|triage|extraction assistant)\b/.test(lower)
+  ) {
     inferred.uses_llm = true;
   }
 
@@ -109,9 +181,21 @@ function inferContextFromCahier(text?: string, history: { question: string; answ
     inferred.contains_personal_data = true;
   }
 
-  const stackMatches = ["snowflake", "aws", "azure", "gcp", "postgresql", "pgvector", "hubspot", "sap", "sharepoint", "docker", "fastapi", "prophet", "xgboost"].filter((s) =>
-    lower.includes(s),
-  );
+  const stackMatches = [
+    "snowflake",
+    "aws",
+    "azure",
+    "gcp",
+    "postgresql",
+    "pgvector",
+    "hubspot",
+    "sap",
+    "sharepoint",
+    "docker",
+    "fastapi",
+    "prophet",
+    "xgboost",
+  ].filter((s) => lower.includes(s));
   if (stackMatches.length > 0) inferred.preferred_tech_stack = stackMatches.join(", ");
   return inferred;
 }
@@ -119,14 +203,18 @@ function inferContextFromCahier(text?: string, history: { question: string; answ
 function runDiscoveryLocal(args: Record<string, unknown>) {
   const cahierText = typeof args.cahierText === "string" ? args.cahierText : "";
   const facts = Array.isArray(args.facts) ? (args.facts as Fact[]) : [];
-  const history = Array.isArray(args.history) ? (args.history as { question: string; answer: string }[]) : [];
+  const history = Array.isArray(args.history)
+    ? (args.history as { question: string; answer: string }[])
+    : [];
   const hoursPerWeek = typeof args.hoursPerWeek === "number" ? args.hoursPerWeek : 30;
-  const defaultHourlyRateCents = typeof args.defaultHourlyRateCents === "number" ? args.defaultHourlyRateCents : 10000;
+  const defaultHourlyRateCents =
+    typeof args.defaultHourlyRateCents === "number" ? args.defaultHourlyRateCents : 10000;
   const currency = typeof args.currency === "string" ? args.currency : "EUR";
 
   const ctx = inferContextFromCahier(cahierText, history);
   const candidates = resolveEntryPoints(DEFAULT_GRAPH, ctx);
-  const entry = candidates.find((c) => c.eligible)?.nodeId ?? candidates[0]?.nodeId ?? "problem_framing";
+  const entry =
+    candidates.find((c) => c.eligible)?.nodeId ?? candidates[0]?.nodeId ?? "problem_framing";
 
   const paths = explorePaths(DEFAULT_GRAPH, entry, ctx, { maxPaths: 5 });
   const reachedTerminal = paths.length > 0;
@@ -146,8 +234,14 @@ function runDiscoveryLocal(args: Record<string, unknown>) {
   }
 
   const nodeById = new Map(DEFAULT_GRAPH.nodes.map((n) => [n.id, n]));
-  const planNodes = chosenPathIds.map((id) => nodeById.get(id)).filter((n): n is MethodNode => Boolean(n));
-  const capabilityReport: CapabilityReport = matchCapabilities(DEFAULT_GRAPH, chosenPathIds, expandFactsForMatching(facts));
+  const planNodes = chosenPathIds
+    .map((id) => nodeById.get(id))
+    .filter((n): n is MethodNode => Boolean(n));
+  const capabilityReport: CapabilityReport = matchCapabilities(
+    DEFAULT_GRAPH,
+    chosenPathIds,
+    expandFactsForMatching(facts),
+  );
 
   const estimate = estimatePath(planNodes, {
     rates: { default: defaultHourlyRateCents },
@@ -158,7 +252,11 @@ function runDiscoveryLocal(args: Record<string, unknown>) {
   });
 
   const lastNodeId = chosenPathIds[chosenPathIds.length - 1] ?? entry;
-  const missing = missingFields(DEFAULT_GRAPH, { current: lastNodeId, visits: { [lastNodeId]: 1 } }, ctx);
+  const missing = missingFields(
+    DEFAULT_GRAPH,
+    { current: lastNodeId, visits: { [lastNodeId]: 1 } },
+    ctx,
+  );
   const firstMissing = missing[0];
   const nextQuestion = firstMissing
     ? {
@@ -182,7 +280,8 @@ function runDiscoveryLocal(args: Record<string, unknown>) {
       preferredModelsOrTools: [],
       validationRequirements: [],
     },
-    reasoning: "Analyzed in-browser via deterministic semantic rules and methodology graph (static mode).",
+    reasoning:
+      "Analyzed in-browser via deterministic semantic rules and methodology graph (static mode).",
     entryNode: entry,
     planNodes,
     capabilityReport,
@@ -195,9 +294,15 @@ function runDiscoveryLocal(args: Record<string, unknown>) {
   };
 }
 
-function answerQuestionLocal(question: string, facts: Fact[]): { answer: string; citationsValid: boolean } {
+function answerQuestionLocal(
+  question: string,
+  facts: Fact[],
+): { answer: string; citationsValid: boolean } {
   if (facts.length === 0) {
-    return { answer: "No CV facts are loaded yet. Please load or extract a CV first.", citationsValid: true };
+    return {
+      answer: "No experience facts are loaded yet. Please load a profile first.",
+      citationsValid: true,
+    };
   }
   const tokens = question
     .toLowerCase()
@@ -220,20 +325,20 @@ function answerQuestionLocal(question: string, facts: Fact[]): { answer: string;
 
   if (scored.length === 0) {
     return {
-      answer: `No direct match found in the loaded profile for "${question}". Available facts cover: ${facts
+      answer: `No direct match found in the documented experience for "${question}". Available areas include:\n${facts
         .slice(0, 5)
-        .map((f) => `${f.objectId} [fact:${f.id}]`)
-        .join(", ")}.`,
+        .map((f) => `- **${f.objectId}**`)
+        .join("\n")}`,
       citationsValid: true,
     };
   }
 
   const lines = scored.map(
     ({ fact }) =>
-      `- **${fact.objectId}**${fact.level ? ` (${fact.level})` : ""}${fact.yearsUsed ? `, ${fact.yearsUsed} yrs` : ""}: ${fact.source?.quote || fact.predicate} [fact:${fact.id}]`,
+      `- **${fact.objectId}**${fact.level ? ` (${fact.level})` : ""}${fact.yearsUsed ? `, ${fact.yearsUsed} yrs` : ""}: ${fact.source?.quote || fact.predicate}`,
   );
   return {
-    answer: `Relevant evidenced experience:\n${lines.join("\n")}`,
+    answer: `Relevant experience:\n${lines.join("\n")}`,
     citationsValid: true,
   };
 }
@@ -262,7 +367,8 @@ export function runLocalMcpTool(toolName: string, args: Record<string, unknown>)
         facts,
         defaultHourlyRateCents: args.defaultHourlyRateCents,
       });
-      const qa = facts.length > 0 ? answerQuestionLocal(clientGoal || "relevant experience", facts) : null;
+      const qa =
+        facts.length > 0 ? answerQuestionLocal(clientGoal || "relevant experience", facts) : null;
       return {
         experienceSummary: qa,
         planOfWork: discovery.planNodes,
