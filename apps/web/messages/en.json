@@ -22,8 +22,126 @@
     "title": "Sign in to access the AI Estimator & Experience Assistant",
     "subtitle": "Continue with your Google account to ask questions, analyze a project brief, and view tailored estimates.",
     "privacy": "Privacy notice (GDPR): Signing in shares your Google name and email with Chemseddine Berbague. When you run a project brief test, your identity and brief text are stored securely (Cloudflare KV) and sent as a private notification (Discord) solely to understand who is testing the estimator and follow up if relevant. To request deletion of your data, contact Chemseddine Berbague.",
+    "guideLink": "Read the user guide & GDPR notice",
     "signOut": "Sign out",
     "scriptError": "Could not load Google Sign-In. Please check your network or ad blocker and refresh the page."
+  },
+  "guide": {
+    "title": "User Guide — AI Portfolio Assistant & Estimator",
+    "subtitle": "A simple, non-technical guide to exploring experience, testing your project idea, and understanding how your information is handled.",
+    "betaNote": "This tool is currently in testing and development. Results and estimates are indicative and do not replace a direct discussion.",
+    "backToTool": "Back to the Estimator",
+    "light": "Light mode",
+    "dark": "Dark mode",
+    "tocLabel": "Guide sections",
+    "toc": {
+      "overview": "Overview",
+      "steps": "How it works (5 steps)",
+      "controls": "Controls & options",
+      "gdpr": "Privacy & GDPR",
+      "tips": "Tips",
+      "faq": "FAQ"
+    },
+    "overview": {
+      "title": "What is this tool?",
+      "p1": "This assistant helps you quickly explore Chemseddine Berbague’s services and experience, test a project idea in plain language, and receive a structured project plan with an indicative estimate.",
+      "p2": "You do not need any technical background to use it. Start with an example, use the built-in template, or describe your need in your own words."
+    },
+    "steps": {
+      "title": "How to use the tool (5 steps)",
+      "subtitle": "Move through the steps at your own pace using the tabs at the top or the Back / Next buttons at the bottom.",
+      "s1": {
+        "title": "Ask about experience",
+        "body": "Ask natural-language questions about past projects, domains, tools, or ways of working. You get clear, formatted answers grounded in verified experience."
+      },
+      "s2": {
+        "title": "Describe your project brief",
+        "body": "Pick a ready-made example scenario, load the structured template, or write your project description from scratch. Click Analyze to let the assistant ask a few short follow-up questions that clarify scope, data, deadlines, and constraints."
+      },
+      "s3": {
+        "title": "Review the project plan",
+        "body": "See a proposed roadmap broken into clear phases, recommended approach, potential skill matches, and open points to confirm before starting."
+      },
+      "s4": {
+        "title": "Check the final estimate",
+        "body": "View the final indicative project range based on your brief and answers. No distracting intermediate rates are shown — only the overall estimate range."
+      },
+      "s5": {
+        "title": "Read the executive summary",
+        "body": "Get a concise summary combining your goals, fit, and next steps — useful for sharing internally with colleagues or decision-makers."
+      }
+    },
+    "controls": {
+      "title": "Useful controls & options",
+      "subtitle": "A few handy buttons are available throughout the tool.",
+      "reset": {
+        "label": "Reset inferences",
+        "body": "Clears your current brief, answers, generated plan, and estimate so you can start a fresh test. It never deletes or alters the freelancer’s profile or experience."
+      },
+      "graphs": {
+        "label": "Show / Hide graphs",
+        "body": "Graphs are hidden by default to keep the screen clean. Click “Show graphs” anytime if you want a visual view of how your brief maps to skills and plan stages."
+      },
+      "examples": {
+        "label": "Examples & Template",
+        "body": "Use the dropdown in Step 2 to test realistic project scenarios or load a fill-in-the-blanks template to make sure you don’t forget key details."
+      },
+      "langTheme": {
+        "label": "Language & Theme",
+        "body": "Switch between English and French (EN / FR) or toggle Light / Dark mode from the top bar at any time."
+      }
+    },
+    "gdpr": {
+      "title": "Privacy & GDPR",
+      "subtitle": "Transparency about what information is collected and why.",
+      "signIn": {
+        "label": "Why Google Sign-In is used",
+        "body": "Signing in confirms your identity before accessing the AI assistant and helps prevent automated abuse."
+      },
+      "data": {
+        "label": "What is collected",
+        "body": "Your Google display name and email address are shared upon sign-in. When you run a project brief test (clicking Analyze or selecting an example scenario), your identity and brief text are recorded."
+      },
+      "notifications": {
+        "label": "Storage & notifications",
+        "body": "Activity records are stored securely in Cloudflare KV. A private notification is sent to Chemseddine Berbague (via Discord) only when a project brief test is run — not for every click or page view."
+      },
+      "never": {
+        "label": "What we never do",
+        "body": "Your data is never sold, never used for advertising, never published publicly, and never shared with unrelated third parties."
+      },
+      "rights": {
+        "label": "Your GDPR rights",
+        "body": "You may request access to, correction of, or deletion of your stored information at any time by contacting Chemseddine Berbague directly. You can also sign out at any moment using the Sign out button."
+      }
+    },
+    "tips": {
+      "title": "Tips for the best results",
+      "goal": "State the business goal clearly (what problem you want to solve or what decision should improve).",
+      "data": "Mention what information or files you already have (spreadsheets, databases, documents, or nothing yet).",
+      "timeline": "Share your target timeline (urgent pilot, 1–2 months, or flexible).",
+      "constraints": "Note any important constraints such as personal/sensitive data (GDPR) or required tools."
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "binding": {
+        "q": "Is the estimate a final quote or contract?",
+        "a": "No. It is an indicative starting point to frame the conversation. A formal quote is only confirmed after a short scoping call."
+      },
+      "technical": {
+        "q": "Do I need to be technical to fill in the brief?",
+        "a": "Not at all. Describe your need in plain business language — the assistant asks simple follow-up questions if anything is missing."
+      },
+      "multiple": {
+        "q": "Can I test more than one project idea?",
+        "a": "Yes. Use “Reset inferences” to clear your previous answers and start a brand-new brief."
+      },
+      "delete": {
+        "q": "How can I remove my data?",
+        "a": "Contact Chemseddine Berbague with the email address you used to sign in and request deletion — your records will be removed promptly."
+      }
+    },
+    "footer": "AI Portfolio Assistant — Client User Guide (EN / FR)"
   },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",

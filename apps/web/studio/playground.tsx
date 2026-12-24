@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import Link from "next/link";
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { JIRA_QUEUE, type JiraBacklogPayload, type JiraSyncOutput } from "../lib/jobs";
 import { DiscoveryPanel } from "./DiscoveryPanel";
@@ -224,6 +225,9 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
       {isClientView && auth.ready && auth.visitor && (
         <div className="row between">
           <VisitorBadge visitor={auth.visitor} onSignOut={auth.signOut} />
+          <Link href="/guide" className="btn-ghost small" style={{ textDecoration: "none" }}>
+            {t("guide.toc.overview")} · {t("guide.toc.gdpr")}
+          </Link>
         </div>
       )}
       {!s.isEmbed && (

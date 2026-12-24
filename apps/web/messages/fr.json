@@ -22,8 +22,126 @@
     "title": "Connectez-vous pour accéder à l’Assistant IA & Estimateur",
     "subtitle": "Continuez avec votre compte Google pour poser des questions, analyser un cahier des charges et obtenir une estimation.",
     "privacy": "Confidentialité (RGPD) : la connexion partage votre nom et votre adresse e-mail Google avec Chemseddine Berbague. Lorsque vous lancez un test de cahier des charges, votre identité et le texte du besoin sont enregistrés (Cloudflare KV) et envoyés via une notification privée (Discord) uniquement pour savoir qui teste l’estimateur et vous recontacter si pertinent. Pour demander la suppression de vos données, contactez Chemseddine Berbague.",
+    "guideLink": "Lire le guide d’utilisation & notice RGPD",
     "signOut": "Se déconnecter",
     "scriptError": "Impossible de charger Google Sign-In. Vérifiez votre connexion ou bloqueur de publicité puis rechargez la page."
+  },
+  "guide": {
+    "title": "Guide d’utilisation — Assistant IA Portfolio & Estimateur",
+    "subtitle": "Un guide simple et non technique pour découvrir l’expérience, tester votre idée de projet et comprendre comment vos données sont traitées.",
+    "betaNote": "Cet outil est actuellement en phase de test et de développement. Les résultats et estimations sont indicatifs et ne remplacent pas un échange direct.",
+    "backToTool": "Retour à l’estimateur",
+    "light": "Mode clair",
+    "dark": "Mode sombre",
+    "tocLabel": "Sections du guide",
+    "toc": {
+      "overview": "Présentation",
+      "steps": "Fonctionnement (5 étapes)",
+      "controls": "Boutons & options",
+      "gdpr": "Confidentialité & RGPD",
+      "tips": "Conseils",
+      "faq": "FAQ"
+    },
+    "overview": {
+      "title": "À quoi sert cet outil ?",
+      "p1": "Cet assistant vous permet d’explorer rapidement les services et l’expérience de Chemseddine Berbague, de tester une idée de projet avec vos propres mots et d’obtenir un plan structuré accompagné d’une estimation indicative.",
+      "p2": "Aucune compétence technique n’est nécessaire. Vous pouvez partir d’un exemple, utiliser le modèle intégré ou décrire votre besoin librement."
+    },
+    "steps": {
+      "title": "Comment utiliser l’outil (5 étapes)",
+      "subtitle": "Avancez à votre rythme grâce aux onglets en haut ou aux boutons Précédent / Suivant en bas.",
+      "s1": {
+        "title": "Poser des questions sur l’expérience",
+        "body": "Posez vos questions en langage naturel sur les projets réalisés, les domaines d’intervention ou la façon de travailler. Vous obtenez des réponses claires et structurées."
+      },
+      "s2": {
+        "title": "Décrire votre cahier des charges",
+        "body": "Choisissez un scénario d’exemple, chargez le modèle à compléter ou rédigez votre besoin. Cliquez sur Analyser : l’assistant pose ensuite quelques questions rapides pour clarifier le périmètre, les données, les délais et les contraintes."
+      },
+      "s3": {
+        "title": "Consulter le plan de projet",
+        "body": "Découvrez une feuille de route proposée étape par étape, les recommandations clés, l’adéquation avec les compétences et les points restant à confirmer."
+      },
+      "s4": {
+        "title": "Voir l’estimation finale",
+        "body": "Consultez la fourchette indicative globale du projet basée sur votre besoin et vos réponses, sans tarifs intermédiaires superflus."
+      },
+      "s5": {
+        "title": "Lire la synthèse",
+        "body": "Obtenez un résumé clair regroupant vos objectifs, la faisabilité et les prochaines étapes — pratique pour le partager en interne."
+      }
+    },
+    "controls": {
+      "title": "Boutons & options utiles",
+      "subtitle": "Plusieurs raccourcis vous aident à naviguer facilement.",
+      "reset": {
+        "label": "Réinitialiser les inférences",
+        "body": "Efface votre besoin actuel, vos réponses, le plan et l’estimation pour repartir à zéro. Cela ne modifie jamais le profil ni l’expérience du freelance."
+      },
+      "graphs": {
+        "label": "Afficher / Masquer les graphes",
+        "body": "Les graphes sont masqués par défaut pour garder l’interface épurée. Cliquez sur « Afficher les graphes » à tout moment pour visualiser le lien entre votre besoin et les compétences."
+      },
+      "examples": {
+        "label": "Exemples & Modèle",
+        "body": "Utilisez la liste déroulante à l’étape 2 pour tester des cas réalistes ou charger un modèle prêt à remplir."
+      },
+      "langTheme": {
+        "label": "Langue & Thème",
+        "body": "Passez du français à l’anglais (FR / EN) et du mode clair au mode sombre à tout moment depuis la barre supérieure."
+      }
+    },
+    "gdpr": {
+      "title": "Confidentialité & RGPD",
+      "subtitle": "Transparence totale sur les données collectées et leur utilisation.",
+      "signIn": {
+        "label": "Pourquoi la connexion Google est demandée",
+        "body": "Elle permet de vérifier votre identité avant d’accéder à l’assistant IA et d’éviter les abus automatisés."
+      },
+      "data": {
+        "label": "Données collectées",
+        "body": "Votre nom d’affichage et votre adresse e-mail Google sont partagés lors de la connexion. Lorsque vous lancez un test de besoin (bouton Analyser ou sélection d’un exemple), votre identité et le texte du besoin sont enregistrés."
+      },
+      "notifications": {
+        "label": "Stockage & notifications",
+        "body": "Les journaux sont stockés de façon sécurisée sur Cloudflare KV. Une notification privée est envoyée à Chemseddine Berbague (via Discord) uniquement lors d’un test de cahier des charges — pas à chaque clic."
+      },
+      "never": {
+        "label": "Ce que nous ne faisons jamais",
+        "body": "Vos données ne sont jamais revendues, jamais utilisées pour de la publicité, jamais publiées et jamais transmises à des tiers non concernés."
+      },
+      "rights": {
+        "label": "Vos droits RGPD",
+        "body": "Vous pouvez demander l’accès, la correction ou la suppression de vos données à tout moment en contactant directement Chemseddine Berbague. Vous pouvez aussi vous déconnecter à tout instant."
+      }
+    },
+    "tips": {
+      "title": "Conseils pour de meilleurs résultats",
+      "goal": "Précisez l’objectif métier (quel problème résoudre ou quelle décision améliorer).",
+      "data": "Indiquez les données déjà disponibles (fichiers Excel, base de données, documents ou aucune pour le moment).",
+      "timeline": "Mentionnez l’horizon souhaité (pilote urgent, 1–2 mois ou flexible).",
+      "constraints": "Signalez toute contrainte importante : données personnelles/sensibles (RGPD) ou outils imposés."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "binding": {
+        "q": "L’estimation est-elle un devis définitif ?",
+        "a": "Non. Il s’agit d’une fourchette indicative pour cadrer l’échange. Un devis formel n’est établi qu’après une discussion de cadrage."
+      },
+      "technical": {
+        "q": "Faut-il être technique pour remplir le besoin ?",
+        "a": "Pas du tout. Décrivez votre projet en langage métier — l’assistant pose des questions simples pour compléter ce qui manque."
+      },
+      "multiple": {
+        "q": "Puis-je tester plusieurs idées de projet ?",
+        "a": "Oui. Cliquez sur « Réinitialiser les inférences » pour effacer les réponses précédentes et démarrer un nouveau test."
+      },
+      "delete": {
+        "q": "Comment demander la suppression de mes données ?",
+        "a": "Contactez Chemseddine Berbague avec l’adresse e-mail utilisée lors de la connexion — vos enregistrements seront supprimés rapidement."
+      }
+    },
+    "footer": "Assistant IA Portfolio — Guide d’utilisation client (FR / EN)"
   },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",

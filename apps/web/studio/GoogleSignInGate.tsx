@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export const DEFAULT_GOOGLE_CLIENT_ID =
@@ -206,6 +207,9 @@ export function GoogleSignInCard({
       <p className="muted small-text" style={{ maxWidth: "54ch" }}>
         {t("privacy")}
       </p>
+      <Link href="/guide" className="btn-ghost small" style={{ textDecoration: "none" }}>
+        {t("guideLink")}
+      </Link>
     </section>
   );
 }
