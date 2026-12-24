@@ -113,9 +113,12 @@ hr.divider {
   min-height: 100vh;
   margin: 0 auto;
   padding: 0.6rem 0.9rem;
-  display: grid;
-  grid-template-rows: auto 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 0.55rem;
+}
+.shell > .layout {
+  flex: 1 1 auto;
 }
 .app-header {
   display: flex;
@@ -464,6 +467,13 @@ button:disabled {
   color: var(--ok);
   border-color: var(--ok);
 }
+.notice.beta-alert {
+  color: var(--warn);
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+}
 .banner {
   display: flex;
   align-items: flex-start;
@@ -609,7 +619,7 @@ button:disabled {
   font-size: 12px;
 }
 
-/* ---------- Graphs (respects active light / dark theme; SVG canvas stays dark for crisp strokes) ---------- */
+/* ---------- Graphs (adapts cleanly to both dark and light themes) ---------- */
 .graph-canvas {
   color: var(--text);
   background: var(--surface-2);
@@ -625,13 +635,6 @@ button:disabled {
   min-height: 0;
 }
 .graph-canvas .log {
-  --bg: #0b0d14;
-  --surface: #12141d;
-  --surface-2: #191c28;
-  --border: #262a3a;
-  --border-strong: #3a4056;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
   color: var(--text);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -641,6 +644,9 @@ button:disabled {
   max-height: none;
   overflow: auto;
   padding: 6px;
+}
+:root[data-theme="light"] .graph-canvas .gsvg {
+  filter: invert(0.92) hue-rotate(180deg);
 }
 .graph-canvas .req-card {
   background: var(--surface);

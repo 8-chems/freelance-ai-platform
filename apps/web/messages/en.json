@@ -15,7 +15,8 @@
     "retry": "Retry",
     "back": "← Back",
     "next": "Next →",
-    "completed": " (completed)"
+    "completed": " (completed)",
+    "betaAlert": "Heads up: this tool is currently in testing and active development. Results and estimates are indicative and non-binding."
   },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",

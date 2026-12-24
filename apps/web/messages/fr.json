@@ -15,7 +15,8 @@
     "retry": "Réessayer",
     "back": "← Retour",
     "next": "Suivant →",
-    "completed": " (terminé)"
+    "completed": " (terminé)",
+    "betaAlert": "Information : cette fonctionnalité est actuellement en cours de test et de développement. Les résultats et estimations sont indicatifs et non contractuels."
   },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",

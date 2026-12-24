@@ -215,6 +215,9 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
 
   return (
     <main className={`shell ${s.isEmbed ? "embed" : ""}`} id="main">
+      <div className="notice beta-alert" role="status">
+        ⚠ {t("common.betaAlert")}
+      </div>
       {!s.isEmbed && (
         <header className="app-header">
           <div>
