@@ -4,7 +4,7 @@
   },
   "meta": {
     "title": "Freelance AI MCP Studio — Graphs, Grounded Q&A & Estimation",
-    "description": "Client-configurable MCP plugin for freelancer CV knowledge graphs, interactive discovery, and PERT/Monte Carlo estimation",
+    "description": "Client-configurable MCP plugin for services & experience knowledge graphs, interactive discovery, and PERT/Monte Carlo estimation",
     "publicTitle": "@{slug} — Freelancer AI Assistant",
     "publicDescription": "Ask @{slug}'s AI assistant about their experience and get a non-binding project estimate."
   },
@@ -19,7 +19,7 @@
   },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",
-    "studioTagline": "Freelancer view: personalize my CV & skills, test client briefs, and inspect semantic graph matching.",
+    "studioTagline": "Freelancer view: personalize my services & experience, test client briefs, and inspect semantic graph matching.",
     "publicTitle": "{name} — AI Portfolio Assistant",
     "publicTagline": "Client view: explore {name}'s skills, test project examples or a brief template, and get an estimate.",
     "viewSwitch": "Switch UI view",
@@ -76,7 +76,7 @@
     "uploadJson": "Upload .json",
     "exportJson": "Copy / Export JSON",
     "copiedJson": "Copied JSON ✓",
-    "urlHint": "Load my CV and skills from a public JSON URL (e.g. GitHub raw or portfolio endpoint).",
+    "urlHint": "Load my experience and skills from a public JSON URL (e.g. GitHub raw or portfolio endpoint).",
     "urlLabel": "JSON URL",
     "loadUrl": "Load from URL",
     "skillName": "Skill or tool",
@@ -306,7 +306,7 @@
     "dom-other": "Other"
   },
   "cite": {
-    "show": "Show “{name}” in the CV graph",
+    "show": "Show “{name}” in the service graph",
     "unknown": "Source not in the extracted facts"
   },
   "inference": {
@@ -715,7 +715,7 @@
   "vocab": {
     "title": "Standard vocabulary",
     "hint": "Every skill, tool and model is matched to one standard term, so the same thing always has the same name. A new term is only created when no existing one fits.",
-    "summary": "{matched} of {total} CV facts use a standard term.",
+    "summary": "{matched} of {total} experience items use a standard term.",
     "allStandard": "✓ Every fact maps to a standard term.",
     "newBadge": "NEW",
     "legendNew": "New term proposed — not in the standard vocabulary yet",
@@ -828,12 +828,12 @@
     "meLabel": "Me",
     "candidateSelfMe": "me",
     "candidateSelfClient": "{name}",
-    "noFreelancer": "Add CV facts so the rules can describe the freelancer.",
+    "noFreelancer": "Add experience details so the rules can describe the services.",
     "colSkillF": "Skill",
     "colLevel": "Level",
     "colYears": "Years",
     "colHow": "How we know",
-    "howAsserted": "stated in the CV",
+    "howAsserted": "stated in experience",
     "howInherited": "inherited — {why}",
     "howCertificate": "certificate",
     "proven": "Proven",

@@ -4,7 +4,7 @@
   },
   "meta": {
     "title": "Freelance AI MCP Studio — Graphes, Q&R sourcées & estimation",
-    "description": "Plugin MCP configurable pour graphes de connaissances de CV freelance, découverte interactive et estimation PERT/Monte Carlo",
+    "description": "Plugin MCP configurable pour graphes de services et d'expérience, découverte interactive et estimation PERT/Monte Carlo",
     "publicTitle": "@{slug} — Assistant IA du freelance",
     "publicDescription": "Interrogez l'assistant IA de @{slug} sur son expérience et obtenez une estimation de projet non contractuelle."
   },
@@ -19,7 +19,7 @@
   },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",
-    "studioTagline": "Vue freelance : personnaliser mon CV et mes compétences, tester des besoins clients et inspecter le matching sémantique.",
+    "studioTagline": "Vue freelance : personnaliser mes services et mon expérience, tester des besoins clients et inspecter le matching sémantique.",
     "publicTitle": "{name} — Assistant IA Portfolio",
     "publicTagline": "Vue client : explorer les compétences de {name}, tester des exemples ou un modèle de cahier des charges et obtenir une estimation.",
     "viewSwitch": "Changer de vue",
@@ -76,7 +76,7 @@
     "uploadJson": "Importer .json",
     "exportJson": "Copier / Exporter JSON",
     "copiedJson": "JSON copié ✓",
-    "urlHint": "Charger mon CV et mes compétences depuis une URL JSON publique.",
+    "urlHint": "Charger mon expérience et mes compétences depuis une URL JSON publique.",
     "urlLabel": "URL JSON",
     "loadUrl": "Charger depuis l'URL",
     "skillName": "Compétence ou outil",
@@ -92,7 +92,7 @@
     "askHintSelf": "Les réponses s'appuient sur mon expérience documentée.",
     "askHintClient": "Les réponses s'appuient sur l'expérience documentée de {name}.",
     "emptyTitle": "Aucune expérience chargée pour l'instant",
-    "emptyBody": "Lancez <b>Extraire le graphe du CV</b> ou importez un JSON / des compétences ci-dessus.",
+    "emptyBody": "Lancez <b>Construire le graphe de services</b> ou importez un JSON / des compétences ci-dessus.",
     "suggested": "Questions suggérées",
     "sample1": "Quels résultats en churn et en ML ai-je obtenus ?",
     "sample2": "Puis-je déployer un RAG conforme au RGPD sur AWS ?",
@@ -205,7 +205,7 @@
     "tabProject": "Parcours du projet",
     "tabFreelance": "Services & expérience",
     "tabClient": "Exigences du client",
-    "emptyCv": "Cliquez sur <b>Extraire le graphe du CV</b> pour renseigner compétences, types de données, modèles, outils et disponibilité.",
+    "emptyCv": "Cliquez sur <b>Construire le graphe de services</b> pour renseigner services, compétences, types de données, modèles et outils.",
     "freelanceTitle": "Graphe de connaissances du freelance",
     "hubName": "Freelance",
     "hubMe": "Moi",
@@ -306,7 +306,7 @@
     "dom-other": "Autres"
   },
   "cite": {
-    "show": "Afficher « {name} » dans le graphe du CV",
+    "show": "Afficher « {name} » dans le graphe de services",
     "unknown": "Source absente des faits extraits"
   },
   "inference": {
@@ -422,12 +422,12 @@
     "stack": "Stack suggérée",
     "src": {
       "client": "Demandé par le client",
-      "cv": "Attesté dans mon CV",
-      "cvSelf": "Attesté dans mon CV",
-      "cvClient": "Attesté dans le CV de {name}",
+      "cv": "Attesté dans mon expérience",
+      "cvSelf": "Attesté dans mon expérience",
+      "cvClient": "Attesté dans l’expérience de {name}",
       "suggested": "Suggéré"
     },
-    "srcCvTitle": "Attesté dans le CV du freelance — cliquez pour le voir dans le graphe",
+    "srcCvTitle": "Attesté dans l’expérience documentée — cliquez pour le voir dans le graphe de services",
     "cloudTitle": "Cloud",
     "cloud": {
       "aws": "AWS",
@@ -715,7 +715,7 @@
   "vocab": {
     "title": "Vocabulaire standard",
     "hint": "Chaque compétence, outil et modèle est rattaché à un terme standard, pour que la même chose porte toujours le même nom. Un nouveau terme n’est créé que si aucun terme existant ne convient.",
-    "summary": "{matched} faits du CV sur {total} utilisent un terme standard.",
+    "summary": "{matched} éléments d’expérience sur {total} utilisent un terme standard.",
     "allStandard": "✓ Tous les faits correspondent à un terme standard.",
     "newBadge": "NEW",
     "legendNew": "Nouveau terme proposé — pas encore dans le vocabulaire standard",
@@ -787,9 +787,9 @@
   "kg": {
     "title": "Graphe de connaissances",
     "sourceExample": "Exemple réel (Client X · Expert A)",
-    "sourceLive": "Analyse en direct (votre CV et votre brief)",
+    "sourceLive": "Analyse en direct (votre profil et votre brief)",
     "exampleNote": "Chargé depuis les fichiers CSV fournis. Les règles ont été rejouées sur les seuls faits déclarés et reproduisent chaque inférence publiée.",
-    "liveNote": "Déduit de votre CV, de votre brief et de vos tarifs avec les mêmes règles.",
+    "liveNote": "Déduit de l’expérience documentée, du brief projet et des règles métier.",
     "asserted": "déclaré",
     "inferred": "inféré",
     "why": "Pourquoi ?",
@@ -828,12 +828,12 @@
     "meLabel": "Moi",
     "candidateSelfMe": "moi",
     "candidateSelfClient": "{name}",
-    "noFreelancer": "Ajoutez des faits de CV pour que les règles décrivent le freelance.",
+    "noFreelancer": "Ajoutez des éléments d’expérience pour que les règles décrivent les services.",
     "colSkillF": "Compétence",
     "colLevel": "Niveau",
     "colYears": "Années",
     "colHow": "Comment on le sait",
-    "howAsserted": "indiqué dans le CV",
+    "howAsserted": "indiqué dans l’expérience",
     "howInherited": "hérité — {why}",
     "howCertificate": "certificat",
     "proven": "Prouvée",
