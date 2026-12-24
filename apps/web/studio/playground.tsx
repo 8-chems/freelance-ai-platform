@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
 import { JIRA_QUEUE, type JiraBacklogPayload, type JiraSyncOutput } from "../lib/jobs";
 import { DiscoveryPanel } from "./DiscoveryPanel";
+import { GoogleSignInCard, VisitorBadge, useGoogleVisitor } from "./GoogleSignInGate";
 import { ClientKgView, FreelancerKgView, KgHeader, MatchView } from "./KgViews";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { PlanPanel } from "./PlanPanel";
@@ -30,6 +31,7 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
   const s = useStudio(freelancerSlug);
   const isPublic = Boolean(freelancerSlug);
   const isClientView = isPublic || s.viewMode === "client";
+  const auth = useGoogleVisitor();
   const { theme, toggle } = useTheme();
   const t = useTranslations();
   const locale = useLocale();
@@ -219,6 +221,11 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
       <div className="notice beta-alert" role="status">
         ⚠ {t("common.betaAlert")}
       </div>
+      {isClientView && auth.ready && auth.visitor && (
+        <div className="row between">
+          <VisitorBadge visitor={auth.visitor} onSignOut={auth.signOut} />
+        </div>
+      )}
       {!s.isEmbed && (
         <header className="app-header">
           <div>
@@ -338,274 +345,280 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
         />
       )}
 
-      <div className={`layout ${showGraphs ? "" : "single"}`}>
-        {/* ---------- Guided steps ---------- */}
-        <section className="studio-card stack steps">
-          <Tabs
-            items={stepItems}
-            value={step}
-            onChange={(nextStep) => {
-              if (nextStep === "estimate") setVisitedEstimate(true);
-              setStep(nextStep);
-            }}
-            label={t("steps.nav")}
-            prefix="step"
-            className="stepper"
-          />
-
-          <div
-            role="tabpanel"
-            id={panelId("step", step)}
-            aria-labelledby={tabId("step", step)}
-            tabIndex={0}
-            className="step-body"
-          >
-            {step === "cv" && <ProfilePanel s={s} isPublic={isClientView} onCite={onCite} />}
-            {step === "brief" && (
-              <DiscoveryPanel
-                s={s}
-                advice={advice}
-                priorityField={priorityField}
-                showPresets={true}
-              />
-            )}
-            {step === "plan" && (
-              <PlanPanel
-                s={s}
-                advice={advice}
-                isClientView={isClientView}
-                onCite={onCite}
-                onAskField={onAskField}
-                onGoToBrief={() => setStep("brief")}
-                onGoToPitch={() => setStep("pitch")}
-                jira={jira.state}
-                knowledge={knowledge}
-                process={process}
-                onApprove={approvePlan}
-                onSyncJira={syncJira}
-              />
-            )}
-            {step === "estimate" && <EstimatePanel s={s} onGoToBrief={() => setStep("brief")} />}
-            {step === "pitch" && (
-              <PitchPanel
-                s={s}
-                isClientView={isClientView}
-                onCite={onCite}
-                onGoToPlan={() => setStep("plan")}
-              />
-            )}
-          </div>
-
-          <div className="row between step-nav">
-            <button
-              type="button"
-              className="btn-ghost"
-              disabled={!prev}
-              onClick={() => prev && setStep(prev)}
-            >
-              {t("common.back")}
-            </button>
-            <div className="row">
-              <button
-                type="button"
-                className="btn-ghost"
-                aria-expanded={showGraphs}
-                onClick={() => setShowGraphs((v) => !v)}
-              >
-                {showGraphs ? t("steps.hideGraphs") : t("steps.showGraphs")}
-              </button>
-              <button
-                type="button"
-                className="btn-ghost"
-                title={t("header.resetClientTitle")}
-                onClick={() => {
-                  s.handleResetClientSession();
-                  setVisitedPastPlan(false);
-                  setVisitedEstimate(false);
-                  setKgChoice("live");
-                  setStep("cv");
-                }}
-              >
-                ↺ {t("header.resetClient")}
-              </button>
-            </div>
-            <button
-              type="button"
-              className={done[step] ? "btn-primary" : "btn-ghost"}
-              disabled={!next}
-              onClick={() => {
-                if (!next) return;
-                if (step === "plan") setVisitedPastPlan(true);
-                if (next === "estimate" || step === "estimate") setVisitedEstimate(true);
-                setStep(next);
-              }}
-            >
-              {t("common.next")}
-            </button>
-          </div>
-        </section>
-
-        {/* ---------- Graph pane: one graph at a time, chosen with the selector ---------- */}
-        {showGraphs && (
-          <aside
-            className={`studio-card graph-pane stack ${s.isAnimating ? "live" : ""} ${fullscreen ? "fullscreen" : ""}`}
-            aria-label={t("graphs.title")}
-            {...(fullscreen ? { role: "dialog", "aria-modal": true } : {})}
-          >
-            <div className="row between">
-              <div className="row">
-                <h2>{t("graphs.title")}</h2>
-                {s.plan?.entryNode && tab === "project" && (
-                  <span className="chip static">
-                    {t("graphs.entry")} <strong>{s.plan.entryNode}</strong>
-                  </span>
-                )}
-              </div>
-              <div className="row" role="group" aria-label={t("graphs.controls")}>
-                <button
-                  type="button"
-                  className="btn-ghost icon"
-                  aria-label={t("graphs.zoomOut")}
-                  disabled={zoomIdx === 0}
-                  onClick={() => setZoomIdx((i) => Math.max(0, i - 1))}
-                >
-                  −
-                </button>
-                <span className="muted zoom-value" aria-live="polite">
-                  {Math.round(zoom * 100)}%
-                </span>
-                <button
-                  type="button"
-                  className="btn-ghost icon"
-                  aria-label={t("graphs.zoomIn")}
-                  disabled={zoomIdx === ZOOMS.length - 1}
-                  onClick={() => setZoomIdx((i) => Math.min(ZOOMS.length - 1, i + 1))}
-                >
-                  +
-                </button>
-                <button type="button" className="btn-ghost" onClick={() => setZoomIdx(1)}>
-                  {t("graphs.fit")}
-                </button>
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  aria-pressed={fullscreen}
-                  onClick={() => setFullscreen((v) => !v)}
-                >
-                  {fullscreen ? t("graphs.closeFullscreen") : t("graphs.fullscreen")}
-                </button>
-              </div>
-            </div>
-
+      {isClientView && !auth.visitor ? (
+        auth.ready ? (
+          <GoogleSignInCard onCredential={auth.signInWithCredential} />
+        ) : null
+      ) : (
+        <div className={`layout ${showGraphs ? "" : "single"}`}>
+          {/* ---------- Guided steps ---------- */}
+          <section className="studio-card stack steps">
             <Tabs
-              items={graphItems}
-              value={tab}
-              onChange={s.setActiveGraphTab}
-              label={t("graphs.views")}
-              prefix="graph"
-              className="pills"
+              items={stepItems}
+              value={step}
+              onChange={(nextStep) => {
+                if (nextStep === "estimate") setVisitedEstimate(true);
+                setStep(nextStep);
+              }}
+              label={t("steps.nav")}
+              prefix="step"
+              className="stepper"
             />
 
             <div
               role="tabpanel"
-              id={panelId("graph", tab)}
-              aria-labelledby={tabId("graph", tab)}
-              className="graph-canvas"
-              style={{ "--zoom": zoom } as CSSProperties}
+              id={panelId("step", step)}
+              aria-labelledby={tabId("step", step)}
+              tabIndex={0}
+              className="step-body"
             >
-              {tab === "project" && (
-                <MethodologyGraphViz graph={s.graph} plan={s.plan} labelOf={labelOf} />
+              {step === "cv" && <ProfilePanel s={s} isPublic={isClientView} onCite={onCite} />}
+              {step === "brief" && (
+                <DiscoveryPanel
+                  s={s}
+                  advice={advice}
+                  priorityField={priorityField}
+                  showPresets={true}
+                />
               )}
-              {tab === "freelance" && (
-                <div className="stack">
-                  <div className="row between">
-                    <div className="row" role="group" aria-label={t("graphs.views")}>
-                      <button
-                        type="button"
-                        className="chip"
-                        aria-pressed={subView === "visual"}
-                        onClick={() => setSubView("visual")}
-                      >
-                        {t("graphs.subVisual")}
-                      </button>
-                      <button
-                        type="button"
-                        className="chip"
-                        aria-pressed={subView === "tables"}
-                        onClick={() => setSubView("tables")}
-                      >
-                        {t("graphs.subTables")}
-                      </button>
+              {step === "plan" && (
+                <PlanPanel
+                  s={s}
+                  advice={advice}
+                  isClientView={isClientView}
+                  onCite={onCite}
+                  onAskField={onAskField}
+                  onGoToBrief={() => setStep("brief")}
+                  onGoToPitch={() => setStep("pitch")}
+                  jira={jira.state}
+                  knowledge={knowledge}
+                  process={process}
+                  onApprove={approvePlan}
+                  onSyncJira={syncJira}
+                />
+              )}
+              {step === "estimate" && <EstimatePanel s={s} onGoToBrief={() => setStep("brief")} />}
+              {step === "pitch" && (
+                <PitchPanel
+                  s={s}
+                  isClientView={isClientView}
+                  onCite={onCite}
+                  onGoToPlan={() => setStep("plan")}
+                />
+              )}
+            </div>
+
+            <div className="row between step-nav">
+              <button
+                type="button"
+                className="btn-ghost"
+                disabled={!prev}
+                onClick={() => prev && setStep(prev)}
+              >
+                {t("common.back")}
+              </button>
+              <div className="row">
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  aria-expanded={showGraphs}
+                  onClick={() => setShowGraphs((v) => !v)}
+                >
+                  {showGraphs ? t("steps.hideGraphs") : t("steps.showGraphs")}
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  title={t("header.resetClientTitle")}
+                  onClick={() => {
+                    s.handleResetClientSession();
+                    setVisitedPastPlan(false);
+                    setVisitedEstimate(false);
+                    setKgChoice("live");
+                    setStep("cv");
+                  }}
+                >
+                  ↺ {t("header.resetClient")}
+                </button>
+              </div>
+              <button
+                type="button"
+                className={done[step] ? "btn-primary" : "btn-ghost"}
+                disabled={!next}
+                onClick={() => {
+                  if (!next) return;
+                  if (step === "plan") setVisitedPastPlan(true);
+                  if (next === "estimate" || step === "estimate") setVisitedEstimate(true);
+                  setStep(next);
+                }}
+              >
+                {t("common.next")}
+              </button>
+            </div>
+          </section>
+
+          {/* ---------- Graph pane: one graph at a time, chosen with the selector ---------- */}
+          {showGraphs && (
+            <aside
+              className={`studio-card graph-pane stack ${s.isAnimating ? "live" : ""} ${fullscreen ? "fullscreen" : ""}`}
+              aria-label={t("graphs.title")}
+              {...(fullscreen ? { role: "dialog", "aria-modal": true } : {})}
+            >
+              <div className="row between">
+                <div className="row">
+                  <h2>{t("graphs.title")}</h2>
+                  {s.plan?.entryNode && tab === "project" && (
+                    <span className="chip static">
+                      {t("graphs.entry")} <strong>{s.plan.entryNode}</strong>
+                    </span>
+                  )}
+                </div>
+                <div className="row" role="group" aria-label={t("graphs.controls")}>
+                  <button
+                    type="button"
+                    className="btn-ghost icon"
+                    aria-label={t("graphs.zoomOut")}
+                    disabled={zoomIdx === 0}
+                    onClick={() => setZoomIdx((i) => Math.max(0, i - 1))}
+                  >
+                    −
+                  </button>
+                  <span className="muted zoom-value" aria-live="polite">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    className="btn-ghost icon"
+                    aria-label={t("graphs.zoomIn")}
+                    disabled={zoomIdx === ZOOMS.length - 1}
+                    onClick={() => setZoomIdx((i) => Math.min(ZOOMS.length - 1, i + 1))}
+                  >
+                    +
+                  </button>
+                  <button type="button" className="btn-ghost" onClick={() => setZoomIdx(1)}>
+                    {t("graphs.fit")}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    aria-pressed={fullscreen}
+                    onClick={() => setFullscreen((v) => !v)}
+                  >
+                    {fullscreen ? t("graphs.closeFullscreen") : t("graphs.fullscreen")}
+                  </button>
+                </div>
+              </div>
+
+              <Tabs
+                items={graphItems}
+                value={tab}
+                onChange={s.setActiveGraphTab}
+                label={t("graphs.views")}
+                prefix="graph"
+                className="pills"
+              />
+
+              <div
+                role="tabpanel"
+                id={panelId("graph", tab)}
+                aria-labelledby={tabId("graph", tab)}
+                className="graph-canvas"
+                style={{ "--zoom": zoom } as CSSProperties}
+              >
+                {tab === "project" && (
+                  <MethodologyGraphViz graph={s.graph} plan={s.plan} labelOf={labelOf} />
+                )}
+                {tab === "freelance" && (
+                  <div className="stack">
+                    <div className="row between">
+                      <div className="row" role="group" aria-label={t("graphs.views")}>
+                        <button
+                          type="button"
+                          className="chip"
+                          aria-pressed={subView === "visual"}
+                          onClick={() => setSubView("visual")}
+                        >
+                          {t("graphs.subVisual")}
+                        </button>
+                        <button
+                          type="button"
+                          className="chip"
+                          aria-pressed={subView === "tables"}
+                          onClick={() => setSubView("tables")}
+                        >
+                          {t("graphs.subTables")}
+                        </button>
+                      </div>
+                      <KgHeader k={knowledge} hasExample={hasExample} onSource={setKgChoice} />
                     </div>
-                    <KgHeader k={knowledge} hasExample={hasExample} onSource={setKgChoice} />
+                    {subView === "visual" ? (
+                      <FreelanceGraphViz
+                        facts={graphFacts}
+                        citedFactIds={s.citedFactIds}
+                        availabilityHours={s.availabilityHours}
+                        focus={s.focus}
+                        vocabulary={s.vocab.vocabulary}
+                        economics={knowledge.skills}
+                        hubLabel={isClientView ? s.freelancerName : t("graphs.hubMe")}
+                      />
+                    ) : (
+                      <FreelancerKgView
+                        k={knowledge}
+                        freelancerName={s.freelancerName}
+                        isClientView={isClientView}
+                      />
+                    )}
                   </div>
-                  {subView === "visual" ? (
-                    <FreelanceGraphViz
-                      facts={graphFacts}
-                      citedFactIds={s.citedFactIds}
-                      availabilityHours={s.availabilityHours}
-                      focus={s.focus}
-                      vocabulary={s.vocab.vocabulary}
-                      economics={knowledge.skills}
-                      hubLabel={isClientView ? s.freelancerName : t("graphs.hubMe")}
-                    />
-                  ) : (
-                    <FreelancerKgView
+                )}
+                {tab === "client" && (
+                  <div className="stack">
+                    <div className="row between">
+                      <div className="row" role="group" aria-label={t("graphs.views")}>
+                        <button
+                          type="button"
+                          className="chip"
+                          aria-pressed={subView === "visual"}
+                          onClick={() => setSubView("visual")}
+                        >
+                          {t("graphs.subVisual")}
+                        </button>
+                        <button
+                          type="button"
+                          className="chip"
+                          aria-pressed={subView === "tables"}
+                          onClick={() => setSubView("tables")}
+                        >
+                          {t("graphs.subTables")}
+                        </button>
+                      </div>
+                      <KgHeader k={knowledge} hasExample={hasExample} onSource={setKgChoice} />
+                    </div>
+                    {subView === "visual" ? (
+                      <ClientRequirementsGraphViz
+                        profile={s.plan?.profile}
+                        fieldAnswers={s.fieldAnswers}
+                        onAsk={onAskField}
+                      />
+                    ) : (
+                      <ClientKgView k={knowledge} />
+                    )}
+                  </div>
+                )}
+                {tab === "match" && (
+                  <div className="stack">
+                    <KgHeader k={knowledge} hasExample={hasExample} onSource={setKgChoice} />
+                    <MatchView
                       k={knowledge}
                       freelancerName={s.freelancerName}
                       isClientView={isClientView}
                     />
-                  )}
-                </div>
-              )}
-              {tab === "client" && (
-                <div className="stack">
-                  <div className="row between">
-                    <div className="row" role="group" aria-label={t("graphs.views")}>
-                      <button
-                        type="button"
-                        className="chip"
-                        aria-pressed={subView === "visual"}
-                        onClick={() => setSubView("visual")}
-                      >
-                        {t("graphs.subVisual")}
-                      </button>
-                      <button
-                        type="button"
-                        className="chip"
-                        aria-pressed={subView === "tables"}
-                        onClick={() => setSubView("tables")}
-                      >
-                        {t("graphs.subTables")}
-                      </button>
-                    </div>
-                    <KgHeader k={knowledge} hasExample={hasExample} onSource={setKgChoice} />
                   </div>
-                  {subView === "visual" ? (
-                    <ClientRequirementsGraphViz
-                      profile={s.plan?.profile}
-                      fieldAnswers={s.fieldAnswers}
-                      onAsk={onAskField}
-                    />
-                  ) : (
-                    <ClientKgView k={knowledge} />
-                  )}
-                </div>
-              )}
-              {tab === "match" && (
-                <div className="stack">
-                  <KgHeader k={knowledge} hasExample={hasExample} onSource={setKgChoice} />
-                  <MatchView
-                    k={knowledge}
-                    freelancerName={s.freelancerName}
-                    isClientView={isClientView}
-                  />
-                </div>
-              )}
-            </div>
-          </aside>
-        )}
-      </div>
+                )}
+              </div>
+            </aside>
+          )}
+        </div>
+      )}
     </main>
   );
 }

@@ -18,6 +18,13 @@
     "completed": " (terminé)",
     "betaAlert": "Information : cette fonctionnalité est actuellement en cours de test et de développement. Les résultats et estimations sont indicatifs et non contractuels."
   },
+  "auth": {
+    "title": "Connectez-vous pour accéder à l’Assistant IA & Estimateur",
+    "subtitle": "Continuez avec votre compte Google pour poser des questions, analyser un cahier des charges et obtenir une estimation.",
+    "privacy": "Confidentialité (RGPD) : la connexion partage votre nom et votre adresse e-mail Google avec Chemseddine Berbague uniquement pour savoir qui utilise cet outil et vous recontacter si vous le souhaitez.",
+    "signOut": "Se déconnecter",
+    "scriptError": "Impossible de charger Google Sign-In. Vérifiez votre connexion ou bloqueur de publicité puis rechargez la page."
+  },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",
     "studioTagline": "Vue freelance : personnaliser mes services et mon expérience, tester des besoins clients et inspecter le matching sémantique.",

@@ -18,6 +18,13 @@
     "completed": " (completed)",
     "betaAlert": "Heads up: this tool is currently in testing and active development. Results and estimates are indicative and non-binding."
   },
+  "auth": {
+    "title": "Sign in to access the AI Estimator & Experience Assistant",
+    "subtitle": "Continue with your Google account to ask questions, analyze a project brief, and view tailored estimates.",
+    "privacy": "Privacy notice (GDPR): Signing in shares your Google name and email with Chemseddine Berbague solely to understand who uses this tool and follow up if you request it.",
+    "signOut": "Sign out",
+    "scriptError": "Could not load Google Sign-In. Please check your network or ad blocker and refresh the page."
+  },
   "header": {
     "studioTitle": "{name} — Portfolio AI Studio",
     "studioTagline": "Freelancer view: personalize my services & experience, test client briefs, and inspect semantic graph matching.",

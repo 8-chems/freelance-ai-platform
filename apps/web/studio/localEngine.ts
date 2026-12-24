@@ -10,6 +10,7 @@ import {
 import type { Fact as OntologyFact, MethodNode, MethodologyGraph } from "@freelance/ontology";
 import nodesJson from "../../../graphs/data-science/v1/nodes.json";
 import transitionsJson from "../../../graphs/data-science/v1/transitions.json";
+import { getStoredIdToken } from "./GoogleSignInGate";
 import { extractFactsLocally } from "./cvProfile";
 import type { Fact } from "./mcp";
 import { BASE_VOCABULARY } from "./vocabulary/vocabulary";
@@ -386,10 +387,14 @@ export async function answerQuestionWithProxy(
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 30000);
+    const idToken = getStoredIdToken();
     const res = await fetch(PORTFOLIO_CHAT_PROXY, {
       method: "POST",
       signal: ctl.signal,
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
+      },
       body: JSON.stringify({
         system,
         messages: [{ role: "user", content: question }],
