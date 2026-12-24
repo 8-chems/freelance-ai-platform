@@ -905,7 +905,8 @@ button:disabled {
 }
 .graph-canvas .detail,
 .graph-canvas .req-card {
-  background: #191c28;
+  background: var(--surface);
+  color: var(--text);
 }
 .req-head {
   display: flex;
