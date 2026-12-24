@@ -787,7 +787,7 @@
   "kg": {
     "title": "Graphe de connaissances",
     "sourceExample": "Exemple réel (Client X · Expert A)",
-    "sourceLive": "Analyse en direct (votre profil et votre brief)",
+    "sourceLive": "Analyse en direct (expérience et votre brief)",
     "exampleNote": "Chargé depuis les fichiers CSV fournis. Les règles ont été rejouées sur les seuls faits déclarés et reproduisent chaque inférence publiée.",
     "liveNote": "Déduit de l’expérience documentée, du brief projet et des règles métier.",
     "asserted": "déclaré",
@@ -810,7 +810,7 @@
     "summaryCompliance": "Conformité",
     "summaryRisks": "Risques",
     "none": "aucun",
-    "tasksTitle": "Tâches, tarifs et période de réalisation",
+    "tasksTitle": "Tâches et délais de réalisation",
     "colTask": "Tâche",
     "colSkill": "Compétence",
     "colHours": "Heures",

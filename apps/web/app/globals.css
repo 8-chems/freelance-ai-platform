@@ -609,23 +609,13 @@ button:disabled {
   font-size: 12px;
 }
 
-/* ---------- Graphs (always dark canvas, regardless of theme) ---------- */
+/* ---------- Graphs (respects active light / dark theme; SVG canvas stays dark for crisp strokes) ---------- */
 .graph-canvas {
-  --bg: #0b0d14;
-  --surface: #12141d;
-  --surface-2: #191c28;
-  --border: #262a3a;
-  --border-strong: #3a4056;
-  --text: #f4f4f5;
-  --muted: #a1a1aa;
-  --accent: #6366f1;
-  --accent-strong: #4f46e5;
-  --accent-soft: #2b2d63;
-  --accent-text: #a5b4fc;
   color: var(--text);
-  background: var(--bg);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0.4rem;
+  padding: 0.65rem;
   --zoom: 1;
   display: flex;
   flex-direction: column;
@@ -635,12 +625,40 @@ button:disabled {
   min-height: 0;
 }
 .graph-canvas .log {
+  --bg: #0b0d14;
+  --surface: #12141d;
+  --surface-2: #191c28;
+  --border: #262a3a;
+  --border-strong: #3a4056;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
   display: block;
   flex: 1 1 auto;
   min-height: 340px;
   max-height: none;
   overflow: auto;
   padding: 6px;
+}
+.graph-canvas .req-card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+}
+.graph-canvas .req-label {
+  font-weight: 700;
+  color: var(--text);
+}
+.graph-canvas .req-value {
+  color: var(--text);
+}
+.graph-canvas .detail {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 .gsvg {
   display: block;

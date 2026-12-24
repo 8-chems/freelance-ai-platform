@@ -39,7 +39,7 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
   const [priorityField, setPriorityField] = useState<FieldId | undefined>();
   const [zoomIdx, setZoomIdx] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
-  const [showGraphs, setShowGraphs] = useState(true);
+  const [showGraphs, setShowGraphs] = useState(false);
   const [subView, setSubView] = useState<"visual" | "tables">("visual");
 
   useEffect(() => {
@@ -398,16 +398,14 @@ export function McpPlayground({ freelancerSlug }: { freelancerSlug?: string }) {
             >
               {t("common.back")}
             </button>
-            {isClientView && (
-              <button
-                type="button"
-                className="btn-ghost"
-                aria-expanded={showGraphs}
-                onClick={() => setShowGraphs((v) => !v)}
-              >
-                {showGraphs ? t("steps.hideGraphs") : t("steps.showGraphs")}
-              </button>
-            )}
+            <button
+              type="button"
+              className="btn-ghost"
+              aria-expanded={showGraphs}
+              onClick={() => setShowGraphs((v) => !v)}
+            >
+              {showGraphs ? t("steps.hideGraphs") : t("steps.showGraphs")}
+            </button>
             <button
               type="button"
               className={done[step] ? "btn-primary" : "btn-ghost"}

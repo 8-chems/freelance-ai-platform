@@ -787,7 +787,7 @@
   "kg": {
     "title": "Knowledge graph",
     "sourceExample": "Real-world example (Client X · Expert A)",
-    "sourceLive": "Live analysis (your profile and brief)",
+    "sourceLive": "Live analysis (experience & your brief)",
     "exampleNote": "Loaded from the provided CSV files. The rules were re-run on the asserted facts only and reproduce every published inference.",
     "liveNote": "Derived from the documented experience, project brief, and business rules.",
     "asserted": "stated",
@@ -810,7 +810,7 @@
     "summaryCompliance": "Compliance",
     "summaryRisks": "Risks",
     "none": "none",
-    "tasksTitle": "Tasks, rates and achievement period",
+    "tasksTitle": "Tasks and delivery timeline",
     "colTask": "Task",
     "colSkill": "Skill",
     "colHours": "Hours",

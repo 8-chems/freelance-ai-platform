@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
+import { CitedText } from "./CitedText";
 import type { FieldId } from "./advisor";
 import {
   type EdgeState,
@@ -645,7 +646,11 @@ export function ClientRequirementsGraphViz({
               )}
             </div>
             <div className="req-value">
-              {i.value ?? <span className="muted">{t("missing")}</span>}
+              {i.value ? (
+                <CitedText text={i.value} />
+              ) : (
+                <span className="muted">{t("missing")}</span>
+              )}
             </div>
             {i.hint && <div className="warn small-text">{i.hint}</div>}
           </li>
